@@ -1,0 +1,188 @@
+@{
+    ViewData["Title"] = "Frequently Asked Questions";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+        <div class="text-center mb-5">
+            <div class="stat-badge mb-3">
+                <i class="fa-solid fa-circle-question"></i>
+                <span>Help Center</span>
+            </div>
+            <h1 class="hero-title mb-3">
+                <span class="text-gradient-primary">Frequently Asked</span> <span class="text-gradient-cyan">Questions</span>
+            </h1>
+            <p class="text-secondary max-w-2xl mx-auto">
+                Find answers to common questions about the CrimeTrack AI academic project, its scope, and simulated features.
+            </p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="glass-card p-4 mb-4">
+                    <div class="accordion accordion-flush" id="faqAccordion">
+                        
+                        <!-- Question 1 -->
+                        <div class="accordion-item bg-transparent border-bottom border-secondary py-3">
+                            <h2 class="accordion-header" id="faq-h1">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-semibold border-0 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c1" aria-expanded="false" aria-controls="faq-c1" style="box-shadow: none;">
+                                    <i class="fa-solid fa-circle-info text-primary me-2"></i> 1. What is CrimeTrack AI?
+                                </button>
+                            </h2>
+                            <div id="faq-c1" class="accordion-collapse collapse" aria-labelledby="faq-h1" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body px-0 text-secondary small">
+                                    CrimeTrack AI is a conceptual web application designed as a Master of Computer Applications (MCA) major project. It demonstrates incident reporting, case log directories, and dispatcher workflows to simulate a modern public safety tracking framework.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 2 -->
+                        <div class="accordion-item bg-transparent border-bottom border-secondary py-3">
+                            <h2 class="accordion-header" id="faq-h2">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-semibold border-0 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c2" aria-expanded="false" aria-controls="faq-c2" style="box-shadow: none;">
+                                    <i class="fa-solid fa-building-columns text-primary me-2"></i> 2. Is this an official government portal?
+                                </button>
+                            </h2>
+                            <div id="faq-c2" class="accordion-collapse collapse" aria-labelledby="faq-h2" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body px-0 text-secondary small">
+                                    No, this platform is not affiliated with, authorized by, or endorsed by the Government of India or any state police division. It is purely an academic design concept built for educational evaluation.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 3 -->
+                        <div class="accordion-item bg-transparent border-bottom border-secondary py-3">
+                            <h2 class="accordion-header" id="faq-h3">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-semibold border-0 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c3" aria-expanded="false" aria-controls="faq-c3" style="box-shadow: none;">
+                                    <i class="fa-solid fa-users text-primary me-2"></i> 3. Who can use this system?
+                                </button>
+                            </h2>
+                            <div id="faq-c3" class="accordion-collapse collapse" aria-labelledby="faq-h3" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body px-0 text-secondary small">
+                                    In this demonstration version, any user can browse the interface elements. The concept separates functions into three portals: Citizens (for filing complaints and tracking), Police Officers (for compiling case folders), and Administrators (for system configuration).
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 4 -->
+                        <div class="accordion-item bg-transparent border-bottom border-secondary py-3">
+                            <h2 class="accordion-header" id="faq-h4">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-semibold border-0 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c4" aria-expanded="false" aria-controls="faq-c4" style="box-shadow: none;">
+                                    <i class="fa-solid fa-magnifying-glass text-primary me-2"></i> 4. How is complaint tracking performed?
+                                </button>
+                            </h2>
+                            <div id="faq-c4" class="accordion-collapse collapse" aria-labelledby="faq-h4" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body px-0 text-secondary small">
+                                    Citizens submit details to receive a unique Tracking ID. They can use this ID on the services tracking page to see simulated investigation status logs (e.g., Complaint Received, Assigned to Officer, Case Closed).
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 5 -->
+                        <div class="accordion-item bg-transparent border-bottom border-secondary py-3">
+                            <h2 class="accordion-header" id="faq-h5">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-semibold border-0 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c5" aria-expanded="false" aria-controls="faq-c5" style="box-shadow: none;">
+                                    <i class="fa-solid fa-brain text-primary me-2"></i> 5. What AI features are included?
+                                </button>
+                            </h2>
+                            <div id="faq-c5" class="accordion-collapse collapse" aria-labelledby="faq-h5" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body px-0 text-secondary small">
+                                    The final version of CrimeTrack AI is planned to include AI-powered complaint categorization, intelligent chatbot assistance, and crime analytics using Google Gemini API. The current version demonstrates the project architecture and user interface.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 6 -->
+                        <div class="accordion-item bg-transparent border-bottom border-secondary py-3">
+                            <h2 class="accordion-header" id="faq-h6">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-semibold border-0 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c6" aria-expanded="false" aria-controls="faq-c6" style="box-shadow: none;">
+                                    <i class="fa-solid fa-lock text-primary me-2"></i> 6. Is my personal information secure?
+                                </button>
+                            </h2>
+                            <div id="faq-c6" class="accordion-collapse collapse" aria-labelledby="faq-h6" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body px-0 text-secondary small">
+                                    This is a demo prototype. Any data typed into this application is stored temporarily in local memory and is not stored in a persistent database or shared with external servers.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 7 -->
+                        <div class="accordion-item bg-transparent border-bottom border-secondary py-3">
+                            <h2 class="accordion-header" id="faq-h7">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-semibold border-0 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c7" aria-expanded="false" aria-controls="faq-c7" style="box-shadow: none;">
+                                    <i class="fa-solid fa-pen-to-square text-primary me-2"></i> 7. Can complaints be edited after submission?
+                                </button>
+                            </h2>
+                            <div id="faq-c7" class="accordion-collapse collapse" aria-labelledby="faq-h7" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body px-0 text-secondary small">
+                                    In a live system design, once a citizen files a grievance and it is verified by an investigating officer, the file becomes audited and locked to preserve record integrity under the Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 8 -->
+                        <div class="accordion-item bg-transparent border-bottom border-secondary py-3">
+                            <h2 class="accordion-header" id="faq-h8">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-semibold border-0 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c8" aria-expanded="false" aria-controls="faq-c8" style="box-shadow: none;">
+                                    <i class="fa-solid fa-code text-primary me-2"></i> 8. Which technologies are used?
+                                </button>
+                            </h2>
+                            <div id="faq-c8" class="accordion-collapse collapse" aria-labelledby="faq-h8" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body px-0 text-secondary small">
+                                    The complete conceptual technology stack for the project includes:
+                                    <ul class="mb-0 mt-2 ps-3">
+                                        <li>ASP.NET Core MVC (.NET 8)</li>
+                                        <li>C#</li>
+                                        <li>SQL Server</li>
+                                        <li>Entity Framework Core</li>
+                                        <li>ASP.NET Core Identity</li>
+                                        <li>Bootstrap 5</li>
+                                        <li>Font Awesome</li>
+                                        <li>Chart.js</li>
+                                        <li>Google Gemini API (Planned)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 9 -->
+                        <div class="accordion-item bg-transparent border-bottom border-secondary py-3">
+                            <h2 class="accordion-header" id="faq-h9">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-semibold border-0 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c9" aria-expanded="false" aria-controls="faq-c9" style="box-shadow: none;">
+                                    <i class="fa-solid fa-network-wired text-primary me-2"></i> 9. Does this project connect to police databases?
+                                </button>
+                            </h2>
+                            <div id="faq-c9" class="accordion-collapse collapse" aria-labelledby="faq-h9" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body px-0 text-secondary small">
+                                    No, this project is isolated and runs independently. It has no integration with live regional police stations, NCRB archives, CCTNS channels, or national intelligence divisions.
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Question 10 -->
+                        <div class="accordion-item bg-transparent border-0 py-3">
+                            <h2 class="accordion-header" id="faq-h10">
+                                <button class="accordion-button collapsed bg-transparent text-white fw-semibold border-0 px-0" type="button" data-bs-toggle="collapse" data-bs-target="#faq-c10" aria-expanded="false" aria-controls="faq-c10" style="box-shadow: none;">
+                                    <i class="fa-solid fa-graduation-cap text-primary me-2"></i> 10. Who developed this project?
+                                </button>
+                            </h2>
+                            <div id="faq-c10" class="accordion-collapse collapse" aria-labelledby="faq-h10" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body px-0 text-secondary small">
+                                    This system was conceptualized, designed, and coded by an MCA candidate under academic mentorship as a graduation curriculum Major Project submission.
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Academic Project Disclaimer Alert -->
+                <div class="glass-card border-warning text-center" style="background: rgba(255, 193, 7, 0.02);">
+                    <p class="text-warning small mb-0">
+                        <strong>Academic Project Disclaimer:</strong> This system is an academic MCA major project created for educational purposes only and is not affiliated with the Government of India, NCRB, CCTNS, or any law enforcement agency. No real complaints, FIRs, investigations, or police records are processed through this system.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

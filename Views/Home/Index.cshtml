@@ -1,0 +1,326 @@
+@{
+    ViewData["Title"] = "Crime Analytics & Case Tracking Portal";
+}
+
+<!-- Emergency Alert Bar -->
+<div class="bg-danger text-white py-2 text-center fw-bold" style="font-size: 0.95rem; border-bottom: 1px solid rgba(255,255,255,0.1); letter-spacing: 0.5px;">
+    <div class="container d-flex justify-content-center align-items-center gap-2 flex-wrap">
+        <i class="fa-solid fa-triangle-exclamation animate-pulse"></i>
+        <span>DEMO PORTAL NOTICE: DIAL 112 OR 100 FOR IMMEDIATE POLICE ASSISTANCE. THIS IS AN ACADEMIC PROJECT DEMONSTRATION AND NOT A LIVE REPORTING SYSTEM.</span>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section class="py-5 position-relative overflow-hidden" style="border-bottom: 1px solid var(--border-color);">
+    <div class="container py-lg-4">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-7">
+                <div class="stat-badge mb-3">
+                    <span class="pulse-dot"></span>
+                    <span>Academic Concept Portal | Inspired by Indian e-Governance</span>
+                </div>
+                <h1 class="hero-title mb-4">
+                    <span class="text-gradient-primary">Unified National</span><br />
+                    <span class="text-gradient-cyan">Crime Tracking Portal</span>
+                </h1>
+                <p class="hero-description mb-5">
+                    Welcome to the official CrimeTrack AI portal for secure crime reporting, investigation tracking, cybercrime reporting, and citizen safety across India.
+                </p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a asp-controller="Home" asp-action="LoginPlaceholder" asp-route-role="Citizen" class="btn btn-primary-custom px-4 py-3">
+                        <i class="fa-solid fa-file-signature me-2"></i>Report an Incident (Demo)
+                    </a>
+                    <a asp-controller="Home" asp-action="About" class="btn btn-outline-custom px-4 py-3">
+                        <i class="fa-solid fa-building-columns me-2"></i>Portal Mission
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-5 text-center">
+                <div class="position-relative d-inline-block">
+                    <img src="~/images/hero_preview.jpg" alt="CrimeTrack AI Dashboard Preview" class="img-fluid tech-glow-img" style="max-height: 380px; object-fit: cover;" />
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Stats Counter -->
+<section class="py-5" style="background-color: var(--bg-secondary); border-bottom: 1px solid var(--border-color);">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-3 col-6">
+                <div class="glass-card text-center py-4">
+                    <div class="text-primary mb-2" style="font-size: 1.75rem;"><i class="fa-solid fa-folder-open"></i></div>
+                    <h3 class="fw-bold mb-1" style="font-size: 2.25rem;">0</h3>
+                    <p class="text-secondary mb-0" style="font-size: 0.85rem; font-weight: 500;">Active Cases (DB Offline)</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card text-center py-4">
+                    <div class="text-info mb-2" style="font-size: 1.75rem;"><i class="fa-solid fa-truck-field"></i></div>
+                    <h3 class="fw-bold mb-1" style="font-size: 2.25rem;">100%</h3>
+                    <p class="text-secondary mb-0" style="font-size: 0.85rem; font-weight: 500;">Station Connectivity (Simulation)</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card text-center py-4">
+                    <div class="text-warning mb-2" style="font-size: 1.75rem;"><i class="fa-solid fa-gauge-high"></i></div>
+                    <h3 class="fw-bold mb-1" style="font-size: 2.25rem;">&lt; 3.8s</h3>
+                    <p class="text-secondary mb-0" style="font-size: 0.85rem; font-weight: 500;">API Gateway Latency</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6">
+                <div class="glass-card text-center py-4">
+                    <div class="text-success mb-2" style="font-size: 1.75rem;"><i class="fa-solid fa-user-shield"></i></div>
+                    <h3 class="fw-bold mb-1" style="font-size: 2.25rem;">99.9%</h3>
+                    <p class="text-secondary mb-0" style="font-size: 0.85rem; font-weight: 500;">Mock System Uptime</p>
+                </div>
+            </div>
+        </div>
+        <div class="text-center text-muted small mt-4">
+            <i class="fa-solid fa-circle-info me-1"></i> Demo Statistics (These values will be connected to the database in future phases.)
+        </div>
+    </div>
+</section>
+
+<!-- About Overview Section -->
+<section class="py-5 my-3">
+    <div class="container py-lg-4">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6">
+                <h4 class="text-gradient-cyan fw-bold mb-2">ABOUT THE PLATFORM</h4>
+                <h2 class="fw-bold mb-4" style="font-size: 2.25rem;">Securing Our Community Through Digitization</h2>
+                <p class="text-secondary mb-4 leading-relaxed">
+                    CrimeTrack AI is a national initiative project developed as part of an academic MCA major curriculum to demonstrate modern case registration workflows, digital evidence tracking, and simulated resource dispatch. By combining citizen grievance portals with command metrics, this design highlights how tech can enhance public safety.
+                </p>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-success fs-4"></i>
+                            <span class="fw-semibold">Secure Login Simulators</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-success fs-4"></i>
+                            <span class="fw-semibold">Unified Incident Concept</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-success fs-4"></i>
+                            <span class="fw-semibold">Mock Auditing Trails</span>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="d-flex align-items-center gap-3">
+                            <i class="fa-solid fa-circle-check text-success fs-4"></i>
+                            <span class="fw-semibold">Responsive Officer Portal</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="glass-card p-4">
+                    <h5 class="fw-bold mb-3"><i class="fa-solid fa-circle-info text-info me-2"></i>Citizen Information Board</h5>
+                    <p class="text-secondary small mb-4">
+                        Pursuant to the Information Technology Act, 2000, this digital concept platform demonstrates secure public grievance registration workflows, structured metadata storage, and strict verification controls.
+                    </p>
+                    <ul class="list-unstyled mb-0 d-flex flex-column gap-3 small text-secondary">
+                        <li class="d-flex gap-2">
+                            <i class="fa-solid fa-caret-right text-primary mt-1"></i>
+                            <span>In a live deployment, reports would be dispatched directly to regional police stations.</span>
+                        </li>
+                        <li class="d-flex gap-2">
+                            <i class="fa-solid fa-caret-right text-primary mt-1"></i>
+                            <span>All simulation database inputs are designed to conform to cyber protection guidelines.</span>
+                        </li>
+                        <li class="d-flex gap-2">
+                            <i class="fa-solid fa-caret-right text-primary mt-1"></i>
+                            <span>This interface acts as an academic mockup and does not communicate with emergency systems.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Key Features Section -->
+<section class="py-5" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container py-lg-3">
+        <div class="text-center mb-5">
+            <h4 class="text-gradient-cyan fw-bold mb-2">SYSTEM CAPABILITIES</h4>
+            <h2 class="fw-bold" style="font-size: 2.25rem;">Core Features & Integrations</h2>
+            <p class="text-secondary max-w-2xl mx-auto mt-2">Explore the digital pillars built into the framework of the CrimeTrack platform.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100">
+                    <div class="card-icon"><i class="fa-solid fa-folder-plus"></i></div>
+                    <h4 class="fw-bold mb-3">Case Registry</h4>
+                    <p class="text-secondary mb-0">Unified data logs mapping case files, suspects, evidence lists, and chronological officer logs in one central record.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100">
+                    <div class="card-icon" style="color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.2); background: rgba(6, 182, 212, 0.1);"><i class="fa-solid fa-tower-broadcast"></i></div>
+                    <h4 class="fw-bold mb-3">Real-time Dispatch</h4>
+                    <p class="text-secondary mb-0">Emergency vehicle and patrol unit status matrix showing live resource assignments and sector positioning.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100">
+                    <div class="card-icon" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.1);"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                    <h4 class="fw-bold mb-3">Audit Logs</h4>
+                    <p class="text-secondary mb-0">System-wide immutable trails marking exactly who modified case records and when, ensuring judicial compliance.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100">
+                    <div class="card-icon" style="color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.2); background: rgba(244, 63, 94, 0.1);"><i class="fa-solid fa-users-viewfinder"></i></div>
+                    <h4 class="fw-bold mb-3">Most Wanted Database</h4>
+                    <p class="text-secondary mb-0">Active criminal database listing wanted fugitives and missing persons profiles for public and officer watch alerts.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100">
+                    <div class="card-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <h4 class="fw-bold mb-3">Hotspot Mapping</h4>
+                    <p class="text-secondary mb-0">Visual overlay grids outlining coordinates of high-frequency incident volumes for predictive patrol scheduling.</p>
+                </div>
+            </div>
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100">
+                    <div class="card-icon" style="color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.2); background: rgba(6, 182, 212, 0.1);"><i class="fa-solid fa-network-wired"></i></div>
+                    <h4 class="fw-bold mb-3">Police Station Integration</h4>
+                    <p class="text-secondary mb-0">Cross-department communication channels facilitating instant transfer of case records between state police departments.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Services Overview -->
+<section class="py-5 my-3">
+    <div class="container py-lg-4">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6 order-lg-2">
+                <h4 class="text-gradient-cyan fw-bold mb-2">PUBLIC SERVICES</h4>
+                <h2 class="fw-bold mb-4" style="font-size: 2.25rem;">E-Governance Safety Services</h2>
+                <p class="text-secondary mb-4">
+                    The platform displays official digital channels to minimize processing times and eradicate bureaucracy. Citizens can easily interface with key departments online:
+                </p>
+                <div class="d-flex flex-column gap-4">
+                    <div class="d-flex gap-3">
+                        <div class="text-primary mt-1" style="font-size: 1.25rem;"><i class="fa-solid fa-receipt"></i></div>
+                        <div>
+                            <h5 class="fw-bold mb-1">Online FIR Status Check</h5>
+                            <p class="text-secondary small mb-0">Track the processing status, assigned investigating officer, and legal status of filed FIRs.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <div class="text-info mt-1" style="font-size: 1.25rem;"><i class="fa-solid fa-user-lock"></i></div>
+                        <div>
+                            <h5 class="fw-bold mb-1">Police Clearance Certificates (PCC)</h5>
+                            <p class="text-secondary small mb-0">Securely submit applications and documents for job background checks and immigration clearances.</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-3">
+                        <div class="text-emerald mt-1" style="font-size: 1.25rem;"><i class="fa-solid fa-mask"></i></div>
+                        <div>
+                            <h5 class="fw-bold mb-1">Anonymous Tip System</h5>
+                            <p class="text-secondary small mb-0">Report gang activities, illegal contraband, or suspicious movements without revealing your identity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6 order-lg-1">
+                <div class="glass-card py-5 px-4 text-center">
+                    <div class="card-icon mx-auto" style="width: 60px; height: 60px; font-size: 1.75rem;"><i class="fa-solid fa-building-shield"></i></div>
+                    <h3 class="fw-bold my-3">Official Police Station Finder</h3>
+                    <p class="text-secondary mb-4">Find your local division headquarters and contact details based on your PIN Code location.</p>
+                    <div class="input-group mb-3 mx-auto" style="max-width: 400px; border: 1px solid var(--border-color); border-radius: 8px; overflow: hidden; background: rgba(0,0,0,0.2);">
+                        <span class="input-group-text bg-transparent text-secondary border-0"><i class="fa-solid fa-magnifying-glass"></i></span>
+                        <input type="text" class="form-control bg-transparent text-white border-0 py-3" placeholder="Enter PIN Code" aria-label="PIN Code" />
+                        <button class="btn btn-primary-custom border-0" type="button" onclick="alert('Police Station Finder: Database Offline (Step 2 Frontend Demo).')">Search</button>
+                    </div>
+                    <span class="text-muted small">Connected to 4,200+ local police stations across India</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Emergency Helpline Section -->
+<section class="py-5" style="background-color: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);">
+    <div class="container py-lg-3">
+        <div class="row align-items-center gy-4">
+            <div class="col-lg-6 text-center text-lg-start">
+                <h2 class="fw-bold text-gradient-primary mb-2"><i class="fa-solid fa-phone-volume text-danger me-2"></i>Emergency Hotline Directory</h2>
+                <p class="text-secondary mb-0">Get connected instantly with authorized first responders and emergency networks.</p>
+            </div>
+            <div class="col-lg-6">
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <div class="glass-card d-flex align-items-center gap-3 p-3 h-100">
+                            <div class="text-danger fs-3"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Police Control</h6>
+                                <p class="text-danger fw-bold mb-0" style="font-size: 1.15rem;">100 / 112</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="glass-card d-flex align-items-center gap-3 p-3 h-100">
+                            <div class="text-warning fs-3"><i class="fa-solid fa-fire-extinguisher"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Fire Department</h6>
+                                <p class="text-warning fw-bold mb-0" style="font-size: 1.15rem;">101</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="glass-card d-flex align-items-center gap-3 p-3 h-100">
+                            <div class="text-success fs-3"><i class="fa-solid fa-truck-medical"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Medical Ambulance</h6>
+                                <p class="text-success fw-bold mb-0" style="font-size: 1.15rem;">102</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6">
+                        <div class="glass-card d-flex align-items-center gap-3 p-3 h-100">
+                            <div class="text-info fs-3"><i class="fa-solid fa-user-ninja"></i></div>
+                            <div>
+                                <h6 class="fw-bold mb-0">Women Helpline</h6>
+                                <p class="text-info fw-bold mb-0" style="font-size: 1.15rem;">1091</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Call-to-Action -->
+<section class="py-5 my-4">
+    <div class="container">
+        <div class="glass-card p-5 text-center text-lg-start position-relative overflow-hidden">
+            <div class="row align-items-center gy-4">
+                <div class="col-lg-8">
+                    <h2 class="fw-bold text-gradient-primary mb-3">Begin Secure Case Telemetry Setup</h2>
+                    <p class="text-secondary mb-0" style="font-size: 1.05rem;">
+                        Register your police station system on CrimeTrack AI today. Set up administrative nodes and begin digital recording protocols for your local police station database.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-center text-lg-end">
+                    <a asp-controller="Home" asp-action="LoginPlaceholder" asp-route-role="Admin" class="btn btn-primary-custom px-4 py-3">
+                        <i class="fa-solid fa-plug-circle-bolt me-2"></i>Register Police Station
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

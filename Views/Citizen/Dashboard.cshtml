@@ -1,0 +1,262 @@
+﻿@model CrimeTrackAI.Models.Citizen
+
+@{
+    ViewData["Title"] = "Citizen Dashboard";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+
+        <!-- Welcome Banner Header -->
+        <div class="glass-card mb-4 p-4 p-lg-5">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="stat-badge mb-2">
+                        <i class="fa-solid fa-id-card-clip"></i>
+                        <span>Citizen Portal</span>
+                    </div>
+                    <h1 class="hero-title fs-2 mb-2">
+                        Welcome, <span class="text-gradient-cyan">@Model.FullName</span>
+                    </h1>
+                    <p class="text-secondary mb-0 small">
+                        Manage your safety profile, submit incident reports, and monitor active investigation updates.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill small">
+                        <i class="fa-solid fa-circle-check me-1"></i> Active Citizen Account
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Helplines Notice -->
+        <div class="glass-card mb-4 p-3 border-danger" style="background: rgba(244, 63, 94, 0.03);">
+            <div class="row align-items-center g-2">
+                <div class="col-md-7 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-phone-volume text-danger fs-4 me-2"></i>
+                    <div>
+                        <h6 class="text-white mb-0 fw-semibold">National Emergency Services</h6>
+                        <small class="text-secondary">For immediate assistance, dial the official emergency numbers directly.</small>
+                    </div>
+                </div>
+                <div class="col-md-5 d-flex justify-content-md-end gap-3">
+                    <div class="px-3 py-1 rounded border border-danger-subtle text-center" style="background: rgba(0,0,0,0.2);">
+                        <small class="text-muted d-block" style="font-size: 0.7rem;">Police Emergency</small>
+                        <span class="text-danger fw-bold fs-6">112</span>
+                    </div>
+                    <div class="px-3 py-1 rounded border border-warning-subtle text-center" style="background: rgba(0,0,0,0.2);">
+                        <small class="text-muted d-block" style="font-size: 0.7rem;">Cyber Crime Helpline</small>
+                        <span class="text-warning fw-bold fs-6">1930</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Statistics Row -->
+        <div class="row g-4 mb-4">
+            <!-- Total Crime Reports -->
+            <div class="col-md-4">
+                <div class="glass-card h-100 p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-secondary small fw-semibold">Total Crime Reports</span>
+                        <div class="card-icon mb-0" style="width: 40px; height: 40px; font-size: 1.1rem;">
+                            <i class="fa-solid fa-folder-open text-primary"></i>
+                        </div>
+                    </div>
+                    <h2 class="fw-bold mb-1 text-white">@(ViewBag.TotalReports ?? 0)</h2>
+                    <small class="text-muted d-block">No reports lodged under this profile</small>
+                </div>
+            </div>
+
+            <!-- Pending Complaints -->
+            <div class="col-md-4">
+                <div class="glass-card h-100 p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-secondary small fw-semibold">Pending Complaints</span>
+                        <div class="card-icon mb-0" style="width: 40px; height: 40px; font-size: 1.1rem; background: rgba(6, 182, 212, 0.1); border-color: rgba(6, 182, 212, 0.2);">
+                            <i class="fa-solid fa-clock-rotate-left" style="color: var(--accent-cyan);"></i>
+                        </div>
+                    </div>
+                    <h2 class="fw-bold mb-1 text-white">@(ViewBag.PendingComplaints ?? 0)</h2>
+                    <small class="text-muted d-block">0 reports currently under review</small>
+                </div>
+            </div>
+
+            <!-- Resolved Complaints -->
+            <div class="col-md-4">
+                <div class="glass-card h-100 p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-secondary small fw-semibold">Resolved Complaints</span>
+                        <div class="card-icon mb-0" style="width: 40px; height: 40px; font-size: 1.1rem; background: rgba(16, 185, 129, 0.1); border-color: rgba(16, 185, 129, 0.2);">
+                            <i class="fa-solid fa-circle-check" style="color: var(--accent-emerald);"></i>
+                        </div>
+                    </div>
+                    <h2 class="fw-bold mb-1 text-white">@(ViewBag.ResolvedComplaints ?? 0)</h2>
+                    <small class="text-muted d-block">0 closed or resolved reports</small>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Left Column: Quick Actions -->
+            <div class="col-lg-4">
+                <div class="glass-card p-4 h-100">
+                    <h5 class="fw-bold mb-3 text-white">
+                        <i class="fa-solid fa-bolt text-primary me-2"></i>Quick Actions
+                    </h5>
+                    <p class="text-secondary small mb-3">Access citizen reporting modules and platform features.</p>
+
+                    <div class="d-flex flex-column gap-2">
+                        <!-- Report a Crime -->
+                        <a asp-controller="CrimeReport" asp-action="Create" class="btn btn-primary-custom d-flex align-items-center justify-content-between py-2 px-3 text-start">
+                            <span>
+                                <i class="fa-solid fa-file-circle-plus me-2"></i>Report a Crime
+                            </span>
+                            <i class="fa-solid fa-chevron-right small opacity-75"></i>
+                        </a>
+
+                        <!-- My Complaints (Active Link) -->
+                        <a asp-controller="Citizen" asp-action="MyComplaints" class="btn btn-outline-light text-start d-flex justify-content-between align-items-center py-2 px-3" style="border-color: var(--border-color); background: rgba(255, 255, 255, 0.02);">
+                            <span>
+                                <i class="fa-solid fa-list-check me-2 text-info"></i>My Complaints
+                            </span>
+                            <i class="fa-solid fa-chevron-right small text-muted"></i>
+                        </a>
+
+                        <!-- Track Complaint (Active Link) -->
+                        <a asp-controller="Citizen" asp-action="Track" class="btn btn-outline-light text-start d-flex justify-content-between align-items-center py-2 px-3" style="border-color: var(--border-color); background: rgba(255, 255, 255, 0.02);">
+                            <span>
+                                <i class="fa-solid fa-magnifying-glass-location me-2" style="color: var(--accent-cyan);"></i>Track Complaint
+                            </span>
+                            <i class="fa-solid fa-chevron-right small text-muted"></i>
+                        </a>
+
+                        <!-- Report Cyber Fraud (Disabled Placeholder) -->
+                        <button type="button" class="btn btn-outline-light text-start d-flex justify-content-between align-items-center py-2 px-3" disabled style="border-color: var(--border-color); background: rgba(255, 255, 255, 0.02); opacity: 0.7; cursor: not-allowed;">
+                            <span>
+                                <i class="fa-solid fa-laptop-code me-2 text-warning"></i>Report Cyber Fraud
+                            </span>
+                            <span class="badge bg-secondary-subtle text-secondary small" style="font-size: 0.7rem;">Coming Soon</span>
+                        </button>
+
+                        <!-- My Profile -->
+                        <a href="#profile-section" class="btn btn-outline-light text-start d-flex justify-content-between align-items-center py-2 px-3 mt-1" style="border-color: var(--border-color); background: rgba(255, 255, 255, 0.03);">
+                            <span>
+                                <i class="fa-solid fa-user-gear me-2 text-success"></i>My Profile Details
+                            </span>
+                            <i class="fa-solid fa-chevron-down small text-muted"></i>
+                        </a>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-top border-secondary">
+                        <small class="text-muted d-block" style="font-size: 0.75rem;">
+                            <i class="fa-solid fa-circle-info me-1"></i> Additional citizen modules will be activated in upcoming development phases.
+                        </small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Profile Information & Recent Complaints -->
+            <div class="col-lg-8">
+
+                <!-- Citizen Profile Details -->
+                <div id="profile-section" class="glass-card p-4 mb-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3" style="border-color: var(--border-color) !important;">
+                        <h5 class="fw-bold mb-0 text-white">
+                            <i class="fa-solid fa-address-card text-primary me-2"></i>Citizen Profile Details
+                        </h5>
+                        <span class="text-muted small">Registered: @Model.CreatedAt.ToString("dd MMM yyyy")</span>
+                    </div>
+
+                    <div class="row g-3">
+                        <!-- Full Name -->
+                        <div class="col-md-6">
+                            <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                                <small class="text-secondary d-block">Full Name</small>
+                                <span class="fw-semibold text-white">@Model.FullName</span>
+                            </div>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div class="col-md-6">
+                            <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                                <small class="text-secondary d-block">Email Address</small>
+                                <span class="fw-semibold text-white">@Model.Email</span>
+                            </div>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="col-md-6">
+                            <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                                <small class="text-secondary d-block">Phone Number</small>
+                                <span class="fw-semibold text-white">+91 @Model.PhoneNumber</span>
+                            </div>
+                        </div>
+
+                        <!-- Gender -->
+                        <div class="col-md-6">
+                            <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                                <small class="text-secondary d-block">Gender</small>
+                                <span class="fw-semibold text-white">@Model.Gender</span>
+                            </div>
+                        </div>
+
+                        <!-- Date of Birth -->
+                        <div class="col-md-6">
+                            <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                                <small class="text-secondary d-block">Date of Birth</small>
+                                <span class="fw-semibold text-white">@Model.DateOfBirth.ToString("dd MMMM yyyy")</span>
+                            </div>
+                        </div>
+
+                        <!-- Registration Date -->
+                        <div class="col-md-6">
+                            <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                                <small class="text-secondary d-block">Account Registration Date</small>
+                                <span class="fw-semibold text-white">@Model.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")</span>
+                            </div>
+                        </div>
+
+                        <!-- Residential Address -->
+                        <div class="col-12">
+                            <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                                <small class="text-secondary d-block">Residential Address</small>
+                                <span class="fw-semibold text-white">@Model.Address</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Complaints Section -->
+                <div class="glass-card p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-3 border-bottom pb-3" style="border-color: var(--border-color) !important;">
+                        <h5 class="fw-bold mb-0 text-white">
+                            <i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Recent Complaints
+                        </h5>
+                    </div>
+
+                    <div class="text-center py-4">
+                        <div class="text-secondary mb-2" style="font-size: 2rem;">
+                            <i class="fa-solid fa-folder-open opacity-50"></i>
+                        </div>
+                        <h6 class="fw-semibold text-white mb-1">No Active Complaints Found</h6>
+                        <p class="text-secondary small mb-0 max-w-md mx-auto">
+                            You have not submitted any crime or cyber fraud complaints yet. When you lodge a report, its record and status history will appear here.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Academic Project Prototype Disclaimer -->
+        <div class="glass-card mt-4 border-warning text-center" style="background: rgba(255, 193, 7, 0.02);">
+            <p class="text-warning small mb-0">
+                <i class="fa-solid fa-circle-exclamation me-1"></i>
+                <strong>Academic Project Disclaimer:</strong> CrimeTrack AI is an academic MCA major project developed for educational purposes only. It is not affiliated with or authorized by the Government of India, NCRB, CCTNS, or any law enforcement agency.
+            </p>
+        </div>
+
+    </div>
+</section>

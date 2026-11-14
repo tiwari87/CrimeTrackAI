@@ -1,0 +1,139 @@
+@{
+    ViewData["Title"] = "Safety Services";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+        <div class="text-center mb-5">
+            <div class="stat-badge mb-3">
+                <i class="fa-solid fa-handshake-angle"></i>
+                <span>E-Governance Solutions</span>
+            </div>
+            <h1 class="hero-title mb-3">
+                <span class="text-gradient-primary">Platform</span> <span class="text-gradient-cyan">Services</span>
+            </h1>
+            <p class="text-secondary max-w-2xl mx-auto">
+                Discover the conceptual public safety and administrative services modeled in the CrimeTrack AI framework. Designed to showcase digitized governance workflows.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <!-- Service 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="card-icon text-primary mb-3"><i class="fa-solid fa-file-pen"></i></div>
+                        <h4 class="fw-bold mb-3 text-white">Online Complaint Filing</h4>
+                        <p class="text-secondary small">
+                            A simulated interface for lodging crime complaints and public grievances. Citizens can enter details, upload digital evidence media, and automatically route the report to the local jurisdiction police station based on the PIN Code.
+                        </p>
+                    </div>
+                    <div class="border-top border-secondary pt-3 mt-3 d-flex justify-content-between align-items-center">
+                        <span class="text-muted small">Complaint Desk</span>
+                        <a asp-controller="Home" asp-action="LoginPlaceholder" asp-route-role="Citizen" class="btn btn-outline-custom btn-sm">Access <i class="fa-solid fa-chevron-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="card-icon text-cyan mb-3" style="color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.2); background: rgba(6, 182, 212, 0.1);"><i class="fa-solid fa-user-check"></i></div>
+                        <h4 class="fw-bold mb-3 text-white">Police Verification & PCC</h4>
+                        <p class="text-secondary small">
+                            A conceptual workflow for requesting Police Clearance Certificates (PCC). Simulates online application submission, administrative status updates, and digital certificate downloads for employment background checks or tenant verifications.
+                        </p>
+                    </div>
+                    <div class="border-top border-secondary pt-3 mt-3 d-flex justify-content-between align-items-center">
+                        <span class="text-muted small">Verification Desk</span>
+                        <a asp-controller="Home" asp-action="LoginPlaceholder" asp-route-role="Citizen" class="btn btn-outline-custom btn-sm">Access <i class="fa-solid fa-chevron-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="card-icon text-emerald mb-3" style="color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.1);"><i class="fa-solid fa-mask"></i></div>
+                        <h4 class="fw-bold mb-3 text-white">Anonymous Tip Submission</h4>
+                        <p class="text-secondary small">
+                            A secure reporting gateway enabling citizens to share vital intelligence on criminal activities, drug trafficking, or contraband smuggling directly with authorities without revealing their personal identity details.
+                        </p>
+                    </div>
+                    <div class="border-top border-secondary pt-3 mt-3 d-flex justify-content-between align-items-center">
+                        <span class="text-muted small">Intelligence Desk</span>
+                        <button class="btn btn-outline-custom btn-sm" onclick="alert('Tipline Simulator: Database Offline (Step 2 Demo).')">Access <i class="fa-solid fa-chevron-right ms-1"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="card-icon text-rose mb-3" style="color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.2); background: rgba(244, 63, 94, 0.1);"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+                        <h4 class="fw-bold mb-3 text-white">Complaint & Case Tracking</h4>
+                        <p class="text-secondary small mb-2">
+                            Citizens can track the progress of their submitted complaints or registered cases using a unique Tracking ID. The module simulates status updates such as:
+                        </p>
+                        <ul class="text-secondary small ps-3 mb-0">
+                            <li class="mb-1">Complaint Received</li>
+                            <li class="mb-1">Under Review</li>
+                            <li class="mb-1">Assigned to Officer</li>
+                            <li class="mb-1">Investigation in Progress</li>
+                            <li>Case Closed</li>
+                        </ul>
+                    </div>
+                    <div class="border-top border-secondary pt-3 mt-3 d-flex justify-content-between align-items-center">
+                        <span class="text-muted small">Tracking Portal</span>
+                        <button class="btn btn-outline-custom btn-sm" onclick="alert('Tracking Status Simulator: Database Offline (Step 2 Demo).')">Track Status <i class="fa-solid fa-chevron-right ms-1"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="card-icon text-primary mb-3"><i class="fa-solid fa-globe"></i></div>
+                        <h4 class="fw-bold mb-3 text-white">Cyber incident Desk</h4>
+                        <p class="text-secondary small">
+                            A conceptual portal modeled after the National Cyber Crime Reporting Portal. Guides citizens on registering cyber fraud, online scams, identity theft, and hacking incidents, complete with regional Cyber Cell routing references.
+                        </p>
+                    </div>
+                    <div class="border-top border-secondary pt-3 mt-3 d-flex justify-content-between align-items-center">
+                        <span class="text-muted small">Cyber Cell Desk</span>
+                        <a asp-controller="Home" asp-action="LoginPlaceholder" asp-route-role="Citizen" class="btn btn-outline-custom btn-sm">Access <i class="fa-solid fa-chevron-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="glass-card h-100 p-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="card-icon text-cyan mb-3" style="color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.2); background: rgba(6, 182, 212, 0.1);"><i class="fa-solid fa-users-rectangle"></i></div>
+                        <h4 class="fw-bold mb-3 text-white">Missing Persons Directory</h4>
+                        <p class="text-secondary small">
+                            A public assistance registry prototype. Allows citizens to search profiles of missing persons or upload informational bulletins. In a live system, this coordinates directly with police station records.
+                        </p>
+                    </div>
+                    <div class="border-top border-secondary pt-3 mt-3 d-flex justify-content-between align-items-center">
+                        <span class="text-muted small">Public Desk</span>
+                        <button class="btn btn-outline-custom btn-sm" onclick="alert('Directory Search Simulator: Database Offline (Step 2 Demo).')">Search <i class="fa-solid fa-chevron-right ms-1"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Guidelines Alert -->
+        <div class="glass-card mt-5 p-4 border-info text-center" style="background: rgba(6, 182, 212, 0.02);">
+            <h5 class="fw-bold text-gradient-cyan mb-3"><i class="fa-solid fa-shield-halved me-2"></i>E-Governance Standards Reference</h5>
+            <p class="text-secondary small mb-0 max-w-3xl mx-auto">
+                These conceptual services are structured in compliance with standard safety and verification objectives in India, referencing legal frameworks such as the <em>Information Technology Act, 2000</em>, the <em>Digital Personal Data Protection (DPDP) Act, 2023</em>, and modern policing formats under the <em>Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023</em>.
+            </p>
+        </div>
+    </div>
+</section>

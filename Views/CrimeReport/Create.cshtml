@@ -1,0 +1,139 @@
+﻿@model CrimeTrackAI.Models.CrimeReportViewModel
+
+@{
+    ViewData["Title"] = "Report a Crime";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+
+        <!-- Navigation Breadcrumb / Back Link -->
+        <div class="mb-4">
+            <a asp-controller="Citizen" asp-action="Dashboard" class="btn btn-outline-light btn-sm px-3 py-2" style="border-color: var(--border-color); background: rgba(255, 255, 255, 0.03);">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8">
+
+                <!-- Header Banner -->
+                <div class="text-center mb-4">
+                    <div class="stat-badge mb-3">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Incident Reporting Portal</span>
+                    </div>
+                    <h1 class="hero-title fs-2 mb-2">
+                        <span class="text-gradient-primary">File a</span> <span class="text-gradient-cyan">Crime Report</span>
+                    </h1>
+                    <p class="text-secondary small max-w-xl mx-auto">
+                        Submit incident details securely to initialize your digital grievance record and tracking telemetry.
+                    </p>
+                </div>
+
+                <!-- Form Card -->
+                <div class="glass-card p-4 p-md-5">
+                    <form method="post" enctype="multipart/form-data" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <!-- Validation Summary -->
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-4" role="alert"></div>
+
+                        <div class="row g-3">
+
+                            <!-- Crime Type Dropdown -->
+                            <div class="col-md-6">
+                                <label asp-for="CrimeType" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-tag text-primary me-1"></i> Crime Category
+                                </label>
+                                <select asp-for="CrimeType" class="form-select bg-transparent text-white border-secondary py-2" style="border-color: var(--border-color) !important; color: #fff; background-color: var(--bg-primary) !important;">
+                                    <option value="" disabled selected style="background-color: var(--bg-primary);">Select Crime Category</option>
+                                    <option value="Theft / Burglary" style="background-color: var(--bg-primary);">Theft / Burglary</option>
+                                    <option value="Physical Assault / Violence" style="background-color: var(--bg-primary);">Physical Assault / Violence</option>
+                                    <option value="Harassment / Stalking" style="background-color: var(--bg-primary);">Harassment / Stalking</option>
+                                    <option value="Financial Fraud / Cheating" style="background-color: var(--bg-primary);">Financial Fraud / Cheating</option>
+                                    <option value="Cyber Crime / Online Fraud" style="background-color: var(--bg-primary);">Cyber Crime / Online Fraud</option>
+                                    <option value="Vandalism / Property Damage" style="background-color: var(--bg-primary);">Vandalism / Property Damage</option>
+                                    <option value="Missing Person" style="background-color: var(--bg-primary);">Missing Person</option>
+                                    <option value="Narcotics / Contraband" style="background-color: var(--bg-primary);">Narcotics / Contraband</option>
+                                    <option value="Other Incident" style="background-color: var(--bg-primary);">Other Incident</option>
+                                </select>
+                                <span asp-validation-for="CrimeType" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Incident Date -->
+                            <div class="col-md-6">
+                                <label asp-for="IncidentDate" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-calendar-day text-primary me-1"></i> Incident Date
+                                </label>
+                                <input asp-for="IncidentDate" type="date" class="form-control bg-transparent text-white border-secondary py-2" style="border-color: var(--border-color) !important; color: #fff;" />
+                                <span asp-validation-for="IncidentDate" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Incident Location -->
+                            <div class="col-12">
+                                <label asp-for="IncidentLocation" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-location-dot text-primary me-1"></i> Incident Location / Landmark
+                                </label>
+                                <input asp-for="IncidentLocation" class="form-control bg-transparent text-white border-secondary py-2" placeholder="e.g., Near Sector 18 Metro Station, Market Road" style="border-color: var(--border-color) !important; color: #fff;" />
+                                <span asp-validation-for="IncidentLocation" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Incident Description -->
+                            <div class="col-12">
+                                <label asp-for="Description" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-align-left text-primary me-1"></i> Incident Description
+                                </label>
+                                <textarea asp-for="Description" rows="5" class="form-control bg-transparent text-white border-secondary py-2" placeholder="Provide a detailed factual description of the incident, individuals involved, and sequence of events..." style="border-color: var(--border-color) !important; color: #fff;"></textarea>
+                                <span asp-validation-for="Description" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Evidence File Upload (Optional) -->
+                            <div class="col-12">
+                                <label asp-for="Evidence" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-paperclip text-primary me-1"></i> Evidence Attachment (Optional)
+                                </label>
+                                <input asp-for="Evidence" type="file" class="form-control bg-transparent text-white border-secondary py-2" style="border-color: var(--border-color) !important; color: #fff;" />
+                                <small class="text-muted d-block mt-1" style="font-size: 0.75rem;">
+                                    Upload supporting images, documents, or screenshots (Max: 10MB).
+                                </small>
+                                <span asp-validation-for="Evidence" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Form Buttons -->
+                            <div class="col-12 mt-4 pt-2 d-flex flex-column flex-sm-row gap-3">
+                                <button type="submit" class="btn btn-primary-custom flex-grow-1 py-3 fw-semibold">
+                                    <i class="fa-solid fa-file-circle-check me-2"></i>Submit Crime Report
+                                </button>
+                                <a asp-controller="Citizen" asp-action="Dashboard" class="btn btn-outline-light py-3 px-4 fw-semibold" style="border-color: var(--border-color); background: rgba(255, 255, 255, 0.02);">
+                                    Cancel
+                                </a>
+                            </div>
+
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Emergency Contact Reminder -->
+                <div class="glass-card mt-4 p-3 border-secondary text-center" style="background: rgba(0, 0, 0, 0.2);">
+                    <small class="text-secondary">
+                        <i class="fa-solid fa-phone-volume text-danger me-1"></i> In an ongoing emergency requiring immediate police dispatch, dial <span class="text-danger fw-bold">112</span> immediately.
+                    </small>
+                </div>
+
+                <!-- Academic Project Prototype Disclaimer -->
+                <div class="glass-card mt-3 border-warning text-center" style="background: rgba(255, 193, 7, 0.02);">
+                    <p class="text-warning small mb-0">
+                        <i class="fa-solid fa-circle-exclamation me-1"></i>
+                        <strong>Academic Project Disclaimer:</strong> CrimeTrack AI is an academic MCA major project developed for educational purposes only. No actual legal FIRs or police records are processed through this system.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

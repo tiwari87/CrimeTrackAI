@@ -1,0 +1,131 @@
+@{
+    ViewData["Title"] = "Platform Features";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+        <div class="text-center mb-5">
+            <div class="stat-badge mb-3">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>Architectural Overview</span>
+            </div>
+            <h1 class="hero-title mb-3">
+                <span class="text-gradient-primary">Platform</span> <span class="text-gradient-cyan">Features</span>
+            </h1>
+            <p class="text-secondary max-w-2xl mx-auto">
+                Explore the key conceptual modules structured into the CrimeTrack AI framework. Designed to simulate official law enforcement services under applicable Indian regulations.
+            </p>
+        </div>
+
+        <div class="row g-4 mt-2">
+            <!-- Feature 1 -->
+            <div class="col-lg-6">
+                <div class="glass-card h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="card-icon mb-0" style="width: 42px; height: 42px; font-size: 1.1rem;">
+                                <i class="fa-solid fa-file-signature"></i>
+                            </div>
+                            <h4 class="fw-bold mb-0 text-white">Citizen Grievance Submission</h4>
+                        </div>
+                        <p class="text-secondary small">
+                            A secure public portal allowing citizens to submit incident descriptions, attach supporting media, specify PIN code boundaries, and file grievances. The module simulates direct dispatch coordinates and alerts.
+                        </p>
+                        <ul class="text-secondary small ps-3">
+                            <li class="mb-2">Supports classification by crime types (e.g., Theft, Cybercrime, Assault).</li>
+                            <li class="mb-2">Provides automated tracking IDs for citizen status verification.</li>
+                            <li>Integrated informational references to <em>Section 66 of the Information Technology Act, 2000</em> for cyber incident filing guidelines.</li>
+                        </ul>
+                    </div>
+                    <div class="border-top border-secondary pt-3 mt-3">
+                        <span class="badge bg-secondary text-info"><i class="fa-solid fa-circle-info me-1"></i>Citizen Module</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="col-lg-6">
+                <div class="glass-card h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="card-icon mb-0" style="width: 42px; height: 42px; font-size: 1.1rem; color: var(--accent-cyan); border-color: rgba(6, 182, 212, 0.2); background: rgba(6, 182, 212, 0.1);">
+                                <i class="fa-solid fa-folder-open"></i>
+                            </div>
+                            <h4 class="fw-bold mb-0 text-white">Unified Case Directory</h4>
+                        </div>
+                        <p class="text-secondary small">
+                            A comprehensive dossier structure simulating case management workflows for law enforcement officers. Allows officers to organize incident reports, log suspect directories, compile evidence metadata, and record chronologies.
+                        </p>
+                        <ul class="text-secondary small ps-3">
+                            <li class="mb-2">Chronological investigation notes (diary logs) built to simulate legal records.</li>
+                            <li class="mb-2">Cohesive organization of suspect rosters and witness statements.</li>
+                            <li>Structured with references to the <em>Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023</em> parameters for case documentations.</li>
+                        </ul>
+                    </div>
+                    <div class="border-top border-secondary pt-3 mt-3">
+                        <span class="badge bg-secondary text-cyan"><i class="fa-solid fa-circle-info me-1"></i>Officer Module</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="col-lg-6">
+                <div class="glass-card h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="card-icon mb-0" style="width: 42px; height: 42px; font-size: 1.1rem; color: var(--accent-emerald); border-color: rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.1);">
+                                <i class="fa-solid fa-truck-field"></i>
+                            </div>
+                            <h4 class="fw-bold mb-0 text-white">Simulated Emergency Dispatch</h4>
+                            
+                        </div>
+                        <p class="text-secondary small">
+                            A command console showcasing real-time vehicle dispatch workflows. Demonstrates vehicle tracking, emergency status updates, and regional police station assignments to facilitate quick response simulations.
+                        </p>
+                        <ul class="text-secondary small ps-3">
+                            <li class="mb-2">Simulated status tags (e.g., On Duty, Dispatched, Offline).</li>
+                            <li class="mb-2">Jurisdiction routing based on PIN Code proximity search.</li>
+                            <li>Visual alert feeds displaying mock distress call logs.</li>
+                        </ul>
+                    </div>
+                    <div class="border-top border-secondary pt-3 mt-3">
+                        <span class="badge bg-secondary text-emerald"><i class="fa-solid fa-circle-info me-1"></i>Command Module</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature 4 -->
+            <div class="col-lg-6">
+                <div class="glass-card h-100 d-flex flex-column justify-content-between">
+                    <div>
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div class="card-icon mb-0" style="width: 42px; height: 42px; font-size: 1.1rem; color: var(--accent-rose); border-color: rgba(244, 63, 94, 0.2); background: rgba(244, 63, 94, 0.1);">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <h4 class="fw-bold mb-0 text-white">Security & Audit Trails</h4>
+                        </div>
+                        <p class="text-secondary small">
+                            A secure background auditing framework simulation. Visualizes access logs and change history logs, demonstrating compliance protocols to ensure data privacy and prevent unauthorized tampering.
+                        </p>
+                        <ul class="text-secondary small ps-3">
+                            <li class="mb-2">System-wide immutable trail records logging record views and edits.</li>
+                            <li class="mb-2">Access history logging mapping simulated IP details and system logins.</li>
+                            <li>Informational alignment referencing standards of the <em>Digital Personal Data Protection (DPDP) Act, 2023</em>.</li>
+                        </ul>
+                    </div>
+                    <div class="border-top border-secondary pt-3 mt-3">
+                        <span class="badge bg-secondary text-rose"><i class="fa-solid fa-circle-info me-1"></i>System Admin Module</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Technical Stack Concept Info -->
+        <div class="glass-card mt-5 p-4 text-center">
+            <h5 class="fw-bold mb-3"><i class="fa-solid fa-code text-primary me-2"></i>Technical Implementation Concept</h5>
+            <p class="text-secondary small mb-0 max-w-3xl mx-auto">
+                CrimeTrack AI targets modern architectures by utilizing <strong>ASP.NET Core MVC</strong> for controller services and view rendering, combined with a highly optimized client side styled with <strong>Bootstrap 5</strong> and <strong>Font Awesome</strong>. Future updates will plug this front-end model into an entity-relational database for live data operations.
+            </p>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,90 @@
+﻿@model CrimeTrackAI.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Police Department Login";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 col-xl-5">
+
+                <!-- Section Header -->
+                <div class="text-center mb-4">
+                    <div class="stat-badge mb-3" style="border-color: rgba(6, 182, 212, 0.4); background: rgba(6, 182, 212, 0.08); color: var(--accent-cyan);">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span>Law Enforcement Portal</span>
+                    </div>
+                    <h1 class="hero-title mb-2 fs-2">
+                        <span class="text-gradient-cyan">Police Department</span> <span class="text-white">Login</span>
+                    </h1>
+                    <p class="text-secondary small max-w-xl mx-auto">
+                        Official law enforcement authentication gateway for investigation officers, station supervisors, and departmental telemetry.
+                    </p>
+                </div>
+
+                <!-- Police Login Card -->
+                <div class="glass-card p-4 p-md-5" style="border-color: rgba(6, 182, 212, 0.25);">
+                    <form asp-controller="Account" asp-action="PoliceLogin" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+                        <!-- Validation Summary -->
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-4" role="alert"></div>
+
+                        <!-- Department Email -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label text-secondary small fw-semibold">
+                                <i class="fa-solid fa-id-badge text-info me-1"></i> Official Email ID
+                            </label>
+                            <input asp-for="Email" type="email" class="form-control bg-transparent text-white border-secondary py-2" placeholder="officer@police.gov.in" style="border-color: var(--border-color) !important; color: #fff;" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Department Password -->
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label text-secondary small fw-semibold">
+                                <i class="fa-solid fa-lock text-info me-1"></i> Department Password
+                            </label>
+                            <input asp-for="Password" type="password" class="form-control bg-transparent text-white border-secondary py-2" placeholder="Enter secure password" style="border-color: var(--border-color) !important; color: #fff;" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Remember Me -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input asp-for="RememberMe" class="form-check-input bg-transparent border-secondary" type="checkbox" id="rememberMePolice" style="border-color: var(--border-color) !important;" />
+                                <label asp-for="RememberMe" class="form-check-label text-secondary small" for="rememberMePolice">
+                                    Keep terminal session authenticated
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-outline-info w-100 py-3 fw-semibold text-white" style="background: linear-gradient(135deg, rgba(6, 182, 212, 0.35), rgba(14, 116, 144, 0.45)); border-color: var(--accent-cyan);">
+                            <i class="fa-solid fa-shield-halved me-2"></i>Authenticate Officer Access
+                        </button>
+                    </form>
+
+                    <!-- Statutory Notice -->
+                    <div class="text-center mt-4 pt-3 border-top" style="border-color: rgba(255, 255, 255, 0.08) !important;">
+                        <span class="text-secondary small" style="font-size: 0.8rem;">
+                            <i class="fa-solid fa-lock text-info me-1"></i>
+                            Restricted Government Access. All authentication attempts are logged.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Academic Note -->
+                <div class="text-center text-muted small mt-4" style="font-size: 0.8rem;">
+                    <i class="fa-solid fa-circle-info me-1"></i> CrimeTrack AI is an academic project prototype. Please use demo police credentials.
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

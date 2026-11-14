@@ -1,0 +1,99 @@
+﻿@model CrimeTrackAI.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "Citizen Login";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 col-xl-5">
+
+                <!-- Section Header -->
+                <div class="text-center mb-4">
+                    <div class="stat-badge mb-3">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        <span>Citizen Portal</span>
+                    </div>
+                    <h1 class="hero-title mb-2 fs-2">
+                        <span class="text-gradient-primary">Citizen</span> <span class="text-gradient-cyan">Login</span>
+                    </h1>
+                    <p class="text-secondary small max-w-xl mx-auto">
+                        Sign in to lodge new complaints, monitor ongoing investigations, and access your citizen safety records.
+                    </p>
+                </div>
+
+                <!-- Registration Success Notification (if redirected after registering) -->
+                @if (TempData["SuccessMessage"] != null)
+                {
+                    <div class="alert alert-success alert-dismissible fade show py-2 small mb-4" role="alert">
+                        <i class="fa-solid fa-circle-check me-1"></i> @TempData["SuccessMessage"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                }
+
+                <!-- Login Card -->
+                <div class="glass-card p-4 p-md-5">
+                    <form asp-controller="Account" asp-action="Login" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+                        <!-- Validation Summary for credentials or general model errors -->
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-4" role="alert"></div>
+
+                        <!-- Email Field -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label text-secondary small fw-semibold">
+                                <i class="fa-solid fa-envelope text-primary me-1"></i> Email Address
+                            </label>
+                            <input asp-for="Email" type="email" class="form-control bg-transparent text-white border-secondary py-2" placeholder="name@example.com" style="border-color: var(--border-color) !important; color: #fff;" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Password Field -->
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label text-secondary small fw-semibold">
+                                <i class="fa-solid fa-lock text-primary me-1"></i> Password
+                            </label>
+                            <input asp-for="Password" type="password" class="form-control bg-transparent text-white border-secondary py-2" placeholder="Enter your password" style="border-color: var(--border-color) !important; color: #fff;" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Remember Me Checkbox -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input asp-for="RememberMe" class="form-check-input bg-transparent border-secondary" type="checkbox" id="rememberMeCheck" style="border-color: var(--border-color) !important;" />
+                                <label asp-for="RememberMe" class="form-check-label text-secondary small" for="rememberMeCheck">
+                                    Remember me on this device
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary-custom w-100 py-3 fw-semibold">
+                            <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>Sign In
+                        </button>
+                    </form>
+
+                    <!-- Link to Register -->
+                    <div class="text-center mt-4 pt-3 border-top" style="border-color: rgba(255, 255, 255, 0.08) !important;">
+                        <span class="text-secondary small">Don't have an account?</span>
+                        <a asp-controller="Account" asp-action="Register" class="text-decoration-none ms-1 fw-semibold" style="color: var(--accent-cyan);">
+                            Register here <i class="fa-solid fa-user-plus ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Academic Note -->
+                <div class="text-center text-muted small mt-4" style="font-size: 0.8rem;">
+                    <i class="fa-solid fa-circle-info me-1"></i> CrimeTrack AI is an academic project prototype. Please use demo credentials.
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

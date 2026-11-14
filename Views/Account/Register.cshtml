@@ -1,0 +1,142 @@
+﻿@model CrimeTrackAI.Models.RegisterCitizenViewModel
+
+@{
+    ViewData["Title"] = "Citizen Registration";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-xl-7">
+
+                <!-- Section Header -->
+                <div class="text-center mb-4">
+                    <div class="stat-badge mb-3">
+                        <i class="fa-solid fa-user-shield"></i>
+                        <span>Citizen Portal</span>
+                    </div>
+                    <h1 class="hero-title mb-2 fs-2">
+                        <span class="text-gradient-primary">Citizen</span> <span class="text-gradient-cyan">Registration</span>
+                    </h1>
+                    <p class="text-secondary small max-w-xl mx-auto">
+                        Create your secure citizen account to lodge crime complaints, report cyber incidents, and track investigation telemetry online.
+                    </p>
+                </div>
+
+                <!-- Registration Card -->
+                <div class="glass-card p-4 p-md-5">
+                    <form asp-controller="Account" asp-action="Register" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <!-- Validation Summary for general/model errors -->
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-4" role="alert"></div>
+
+                        <div class="row g-3">
+                            <!-- Full Name -->
+                            <div class="col-12">
+                                <label asp-for="FullName" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-user text-primary me-1"></i> Full Name
+                                </label>
+                                <input asp-for="FullName" class="form-control bg-transparent text-white border-secondary py-2" placeholder="Enter your full name" style="border-color: var(--border-color) !important; color: #fff;" />
+                                <span asp-validation-for="FullName" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Email Address -->
+                            <div class="col-md-6">
+                                <label asp-for="Email" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-envelope text-primary me-1"></i> Email Address
+                                </label>
+                                <input asp-for="Email" type="email" class="form-control bg-transparent text-white border-secondary py-2" placeholder="name@example.com" style="border-color: var(--border-color) !important; color: #fff;" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Phone Number -->
+                            <div class="col-md-6">
+                                <label asp-for="PhoneNumber" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-phone text-primary me-1"></i> Mobile Number (10 Digits)
+                                </label>
+                                <input asp-for="PhoneNumber" type="tel" class="form-control bg-transparent text-white border-secondary py-2" placeholder="10-digit mobile number" maxlength="10" style="border-color: var(--border-color) !important; color: #fff;" />
+                                <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Date of Birth -->
+                            <div class="col-md-6">
+                                <label asp-for="DateOfBirth" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-calendar text-primary me-1"></i> Date of Birth
+                                </label>
+                                <input asp-for="DateOfBirth" type="date" class="form-control bg-transparent text-white border-secondary py-2" style="border-color: var(--border-color) !important; color: #fff;" />
+                                <span asp-validation-for="DateOfBirth" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Gender Dropdown -->
+                            <div class="col-md-6">
+                                <label asp-for="Gender" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-venus-mars text-primary me-1"></i> Gender
+                                </label>
+                                <select asp-for="Gender" class="form-select bg-transparent text-white border-secondary py-2" style="border-color: var(--border-color) !important; color: #fff; background-color: var(--bg-primary) !important;">
+                                    <option value="" disabled selected style="background-color: var(--bg-primary);">Select Gender</option>
+                                    <option value="Male" style="background-color: var(--bg-primary);">Male</option>
+                                    <option value="Female" style="background-color: var(--bg-primary);">Female</option>
+                                    <option value="Other" style="background-color: var(--bg-primary);">Other</option>
+                                </select>
+                                <span asp-validation-for="Gender" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Address -->
+                            <div class="col-12">
+                                <label asp-for="Address" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-location-dot text-primary me-1"></i> Residential Address
+                                </label>
+                                <textarea asp-for="Address" rows="2" class="form-control bg-transparent text-white border-secondary py-2" placeholder="Enter residential address" style="border-color: var(--border-color) !important; color: #fff;"></textarea>
+                                <span asp-validation-for="Address" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Password -->
+                            <div class="col-md-6">
+                                <label asp-for="Password" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-lock text-primary me-1"></i> Password
+                                </label>
+                                <input asp-for="Password" type="password" class="form-control bg-transparent text-white border-secondary py-2" placeholder="Min. 8 characters" style="border-color: var(--border-color) !important; color: #fff;" />
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Confirm Password -->
+                            <div class="col-md-6">
+                                <label asp-for="ConfirmPassword" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-shield-halved text-primary me-1"></i> Confirm Password
+                                </label>
+                                <input asp-for="ConfirmPassword" type="password" class="form-control bg-transparent text-white border-secondary py-2" placeholder="Re-enter password" style="border-color: var(--border-color) !important; color: #fff;" />
+                                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="col-12 mt-4">
+                                <button type="submit" class="btn btn-primary-custom w-100 py-3 fw-semibold">
+                                    <i class="fa-solid fa-user-plus me-2"></i>Create Citizen Account
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+
+                    <!-- Link to Login -->
+                    <div class="text-center mt-4 pt-3 border-top" style="border-color: rgba(255, 255, 255, 0.08) !important;">
+                        <span class="text-secondary small">Already registered?</span>
+                        <a asp-controller="Account" asp-action="Login" class="text-decoration-none ms-1 fw-semibold" style="color: var(--accent-cyan);">
+                            Sign In here <i class="fa-solid fa-arrow-right-to-bracket ms-1"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Academic Note -->
+                <div class="text-center text-muted small mt-4" style="font-size: 0.8rem;">
+                    <i class="fa-solid fa-circle-info me-1"></i> CrimeTrack AI is an academic project prototype. Please use mock data for testing.
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

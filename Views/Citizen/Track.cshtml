@@ -1,0 +1,297 @@
+﻿@model CrimeTrackAI.Models.CrimeReport
+
+@{
+    ViewData["Title"] = "Track Complaint";
+
+    // Determine current progression step strictly from Model.Status without fabricating dates or events
+    int currentStep = 0;
+    if (Model != null)
+    {
+        switch (Model.Status)
+        {
+            case "Complaint Received":
+                currentStep = 1;
+                break;
+            case "Under Review":
+                currentStep = 2;
+                break;
+            case "Assigned to Officer":
+                currentStep = 3;
+                break;
+            case "Investigation in Progress":
+                currentStep = 4;
+                break;
+            case "Case Closed":
+                currentStep = 5;
+                break;
+            default:
+                currentStep = 0; // Unknown or custom status
+                break;
+        }
+    }
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+
+        <!-- Navigation Breadcrumbs -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <a asp-controller="Citizen" asp-action="Dashboard" class="btn btn-outline-light btn-sm px-3 py-2" style="border-color: var(--border-color); background: rgba(255, 255, 255, 0.03);">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+            <a asp-controller="Citizen" asp-action="MyComplaints" class="btn btn-outline-light btn-sm px-3 py-2" style="border-color: var(--border-color); background: rgba(255, 255, 255, 0.03);">
+                <i class="fa-solid fa-list-check me-1"></i> View All Complaints
+            </a>
+        </div>
+
+        <!-- Section Header Banner -->
+        <div class="glass-card mb-4 p-4 p-lg-5">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="stat-badge mb-2">
+                        <i class="fa-solid fa-radar"></i>
+                        <span>Live Status Telemetry</span>
+                    </div>
+                    <h1 class="hero-title fs-2 mb-2">
+                        <span class="text-gradient-primary">Track</span> <span class="text-gradient-cyan">Complaint</span>
+                    </h1>
+                    <p class="text-secondary mb-0 small">
+                        Enter your unique Complaint ID to monitor real-time investigation stages and case dossier status.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <span class="badge bg-secondary-subtle text-light border border-secondary px-3 py-2 rounded-pill small">
+                        <i class="fa-solid fa-shield-halved me-1"></i> Encrypted Tracking Portal
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Complaint Search Card -->
+        <div class="glass-card p-4 mb-4">
+            <form asp-controller="Citizen" asp-action="Track" method="get" class="row g-3 align-items-center" novalidate>
+                <div class="col-md-9 col-lg-10">
+                    <label for="complaintIdInput" class="form-label text-secondary small fw-semibold">
+                        <i class="fa-solid fa-hashtag text-primary me-1"></i> Enter Complaint ID or Reference Number
+                    </label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-transparent text-secondary border-secondary py-2" style="border-color: var(--border-color) !important;">
+                            <i class="fa-solid fa-magnifying-glass text-primary"></i>
+                        </span>
+                        <input type="text"
+                               id="complaintIdInput"
+                               name="id"
+                               value="@ViewBag.SearchedId"
+                               class="form-control bg-transparent text-white border-secondary py-2"
+                               placeholder="e.g., 1 or #CR-00001"
+                               required
+                               style="border-color: var(--border-color) !important; color: #fff;" />
+                    </div>
+                </div>
+                <div class="col-md-3 col-lg-2 mt-md-4 pt-md-2">
+                    <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-semibold">
+                        <i class="fa-solid fa-radar me-1"></i> Track Case
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Search Error Notification -->
+        @if (ViewBag.SearchError != null)
+        {
+            <div class="alert alert-danger py-3 px-4 rounded-3 d-flex align-items-center gap-3 mb-4" role="alert" style="background: rgba(244, 63, 94, 0.1); border: 1px solid rgba(244, 63, 94, 0.3); color: #fca5a5;">
+                <i class="fa-solid fa-triangle-exclamation fs-5 flex-shrink-0"></i>
+                <div class="small fw-medium">@ViewBag.SearchError</div>
+            </div>
+        }
+
+        <!-- Complaint Telemetry Details (Rendered when Model is found) -->
+        @if (Model != null)
+        {
+            <!-- Visual Progress Stepper Card -->
+            <div class="glass-card p-4 p-lg-5 mb-4">
+                <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center border-bottom pb-3 mb-4" style="border-color: var(--border-color) !important;">
+                    <div>
+                        <span class="text-secondary small d-block">Complaint Reference</span>
+                        <h4 class="fw-bold text-white mb-0">#CR-@Model.Id.ToString("D5")</h4>
+                    </div>
+                    <div class="mt-2 mt-sm-0">
+                        <span class="badge bg-secondary-subtle border border-secondary px-3 py-2 text-white small">
+                            Status: <strong class="text-gradient-cyan">@Model.Status</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- 5-Stage Stepper -->
+                @if (currentStep > 0)
+                {
+                    <div class="row g-3 py-2 text-center">
+                        <!-- Step 1: Complaint Received -->
+                        <div class="col-6 col-md">
+                            <div class="p-3 rounded h-100 d-flex flex-column align-items-center justify-content-center"
+                                 style="background: @(currentStep >= 1 ? "rgba(16, 185, 129, 0.08)" : "rgba(255, 255, 255, 0.02)"); border: 1px solid @(currentStep >= 1 ? "var(--accent-emerald)" : "var(--border-color)");">
+                                <div class="mb-2 fs-4" style="color: @(currentStep >= 1 ? "var(--accent-emerald)" : "var(--text-muted)");">
+                                    <i class="fa-solid @(currentStep > 1 ? "fa-circle-check" : (currentStep == 1 ? "fa-circle-dot" : "fa-circle"))"></i>
+                                </div>
+                                <span class="small fw-semibold @(currentStep >= 1 ? "text-white" : "text-muted")">
+                                    1. Complaint Received
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Under Review -->
+                        <div class="col-6 col-md">
+                            <div class="p-3 rounded h-100 d-flex flex-column align-items-center justify-content-center"
+                                 style="background: @(currentStep >= 2 ? "rgba(16, 185, 129, 0.08)" : "rgba(255, 255, 255, 0.02)"); border: 1px solid @(currentStep >= 2 ? "var(--accent-emerald)" : "var(--border-color)");">
+                                <div class="mb-2 fs-4" style="color: @(currentStep >= 2 ? "var(--accent-emerald)" : "var(--text-muted)");">
+                                    <i class="fa-solid @(currentStep > 2 ? "fa-circle-check" : (currentStep == 2 ? "fa-clock-rotate-left" : "fa-circle"))"></i>
+                                </div>
+                                <span class="small fw-semibold @(currentStep >= 2 ? "text-white" : "text-muted")">
+                                    2. Under Review
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Assigned to Officer -->
+                        <div class="col-6 col-md">
+                            <div class="p-3 rounded h-100 d-flex flex-column align-items-center justify-content-center"
+                                 style="background: @(currentStep >= 3 ? "rgba(16, 185, 129, 0.08)" : "rgba(255, 255, 255, 0.02)"); border: 1px solid @(currentStep >= 3 ? "var(--accent-emerald)" : "var(--border-color)");">
+                                <div class="mb-2 fs-4" style="color: @(currentStep >= 3 ? "var(--accent-emerald)" : "var(--text-muted)");">
+                                    <i class="fa-solid @(currentStep > 3 ? "fa-circle-check" : (currentStep == 3 ? "fa-user-shield" : "fa-circle"))"></i>
+                                </div>
+                                <span class="small fw-semibold @(currentStep >= 3 ? "text-white" : "text-muted")">
+                                    3. Assigned to Officer
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Investigation in Progress -->
+                        <div class="col-6 col-md">
+                            <div class="p-3 rounded h-100 d-flex flex-column align-items-center justify-content-center"
+                                 style="background: @(currentStep >= 4 ? "rgba(16, 185, 129, 0.08)" : "rgba(255, 255, 255, 0.02)"); border: 1px solid @(currentStep >= 4 ? "var(--accent-emerald)" : "var(--border-color)");">
+                                <div class="mb-2 fs-4" style="color: @(currentStep >= 4 ? "var(--accent-emerald)" : "var(--text-muted)");">
+                                    <i class="fa-solid @(currentStep > 4 ? "fa-circle-check" : (currentStep == 4 ? "fa-magnifying-glass-chart" : "fa-circle"))"></i>
+                                </div>
+                                <span class="small fw-semibold @(currentStep >= 4 ? "text-white" : "text-muted")">
+                                    4. In Progress
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Step 5: Case Closed -->
+                        <div class="col-12 col-md">
+                            <div class="p-3 rounded h-100 d-flex flex-column align-items-center justify-content-center"
+                                 style="background: @(currentStep == 5 ? "rgba(16, 185, 129, 0.15)" : "rgba(255, 255, 255, 0.02)"); border: 1px solid @(currentStep == 5 ? "var(--accent-emerald)" : "var(--border-color)");">
+                                <div class="mb-2 fs-4" style="color: @(currentStep == 5 ? "var(--accent-emerald)" : "var(--text-muted)");">
+                                    <i class="fa-solid @(currentStep == 5 ? "fa-check-double" : "fa-circle")"></i>
+                                </div>
+                                <span class="small fw-semibold @(currentStep == 5 ? "text-white" : "text-muted")">
+                                    5. Case Closed
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <!-- Unknown/Custom Status Notice -->
+                    <div class="p-3 rounded border border-info-subtle text-center" style="background: rgba(6, 182, 212, 0.05);">
+                        <i class="fa-solid fa-circle-info text-info me-1"></i>
+                        <span class="text-white small">Current Case Status: <strong>@Model.Status</strong> (Custom status recorded in the database)</span>
+                    </div>
+                }
+            </div>
+
+            <!-- Complaint Dossier Breakdown -->
+            <div class="glass-card p-4 p-lg-5 mb-4">
+                <h5 class="fw-bold mb-4 text-white border-bottom pb-3" style="border-color: var(--border-color) !important;">
+                    <i class="fa-solid fa-file-invoice text-primary me-2"></i>Complaint Dossier Summary
+                </h5>
+
+                <div class="row g-3">
+                    <!-- Complaint ID -->
+                    <div class="col-md-6">
+                        <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                            <small class="text-secondary d-block">Complaint Reference Number</small>
+                            <span class="fw-semibold text-white">#CR-@Model.Id.ToString("D5")</span>
+                        </div>
+                    </div>
+
+                    <!-- Crime Category -->
+                    <div class="col-md-6">
+                        <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                            <small class="text-secondary d-block">Crime Category</small>
+                            <span class="fw-semibold text-white">@Model.CrimeType</span>
+                        </div>
+                    </div>
+
+                    <!-- Incident Location -->
+                    <div class="col-md-6">
+                        <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                            <small class="text-secondary d-block">Incident Location</small>
+                            <span class="fw-semibold text-white">
+                                <i class="fa-solid fa-location-dot text-danger me-1"></i>@Model.IncidentLocation
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Incident Date -->
+                    <div class="col-md-6">
+                        <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                            <small class="text-secondary d-block">Incident Occurrence Date</small>
+                            <span class="fw-semibold text-white">@Model.IncidentDate.ToString("dd MMMM yyyy")</span>
+                        </div>
+                    </div>
+
+                    <!-- Filing Timestamp -->
+                    <div class="col-12">
+                        <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                            <small class="text-secondary d-block">Official Submission Timestamp</small>
+                            <span class="fw-semibold text-white">@Model.CreatedAt.ToString("dd MMMM yyyy, hh:mm tt") UTC</span>
+                        </div>
+                    </div>
+
+                    <!-- Factual Incident Description -->
+                    <div class="col-12">
+                        <div class="p-3 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border-color);">
+                            <small class="text-secondary d-block mb-1">Factual Incident Description</small>
+                            <p class="text-light mb-0 small" style="line-height: 1.6; white-space: pre-line;">@Model.Description</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+
+        <!-- Emergency Helplines Notice -->
+        <div class="glass-card mb-4 p-3 border-danger" style="background: rgba(244, 63, 94, 0.03);">
+            <div class="row align-items-center g-2">
+                <div class="col-md-7 d-flex align-items-center gap-2">
+                    <i class="fa-solid fa-phone-volume text-danger fs-4 me-2"></i>
+                    <div>
+                        <h6 class="text-white mb-0 fw-semibold">Emergency Dispatch Services</h6>
+                        <small class="text-secondary">If an incident poses immediate physical or financial threat, call official hotlines directly.</small>
+                    </div>
+                </div>
+                <div class="col-md-5 d-flex justify-content-md-end gap-3">
+                    <div class="px-3 py-1 rounded border border-danger-subtle text-center" style="background: rgba(0,0,0,0.2);">
+                        <small class="text-muted d-block" style="font-size: 0.7rem;">Police Emergency</small>
+                        <span class="text-danger fw-bold fs-6">112</span>
+                    </div>
+                    <div class="px-3 py-1 rounded border border-warning-subtle text-center" style="background: rgba(0,0,0,0.2);">
+                        <small class="text-muted d-block" style="font-size: 0.7rem;">Cyber Crime Helpline</small>
+                        <span class="text-warning fw-bold fs-6">1930</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Project Prototype Disclaimer -->
+        <div class="glass-card border-warning text-center" style="background: rgba(255, 193, 7, 0.02);">
+            <p class="text-warning small mb-0">
+                <i class="fa-solid fa-circle-exclamation me-1"></i>
+                <strong>Academic Project Disclaimer:</strong> CrimeTrack AI is an academic MCA major project developed for educational simulation purposes only. It is not affiliated with or authorized by the Government of India, NCRB, CCTNS, or any law enforcement agency.
+            </p>
+        </div>
+
+    </div>
+</section>

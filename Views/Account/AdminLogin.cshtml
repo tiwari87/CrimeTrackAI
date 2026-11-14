@@ -1,0 +1,90 @@
+﻿@model CrimeTrackAI.Models.LoginViewModel
+
+@{
+    ViewData["Title"] = "System Administrator Login";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6 col-xl-5">
+
+                <!-- Section Header -->
+                <div class="text-center mb-4">
+                    <div class="stat-badge mb-3" style="border-color: rgba(99, 102, 241, 0.4); background: rgba(99, 102, 241, 0.1); color: #818cf8;">
+                        <i class="fa-solid fa-user-gear"></i>
+                        <span>Root Administration</span>
+                    </div>
+                    <h1 class="hero-title mb-2 fs-2">
+                        <span class="text-gradient-primary">System Admin</span> <span class="text-white">Console</span>
+                    </h1>
+                    <p class="text-secondary small max-w-xl mx-auto">
+                        High-privilege console access for user provisioning, station telemetry configuration, and master system oversight.
+                    </p>
+                </div>
+
+                <!-- Admin Login Card -->
+                <div class="glass-card p-4 p-md-5" style="border-color: rgba(99, 102, 241, 0.35);">
+                    <form asp-controller="Account" asp-action="AdminLogin" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+
+                        <!-- Validation Summary -->
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-4" role="alert"></div>
+
+                        <!-- Admin Email -->
+                        <div class="mb-3">
+                            <label asp-for="Email" class="form-label text-secondary small fw-semibold">
+                                <i class="fa-solid fa-shield-halved text-primary me-1"></i> Administrator Email
+                            </label>
+                            <input asp-for="Email" type="email" class="form-control bg-transparent text-white border-secondary py-2" placeholder="admin@crimetrackai.demo" style="border-color: var(--border-color) !important; color: #fff;" />
+                            <span asp-validation-for="Email" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Admin Password -->
+                        <div class="mb-3">
+                            <label asp-for="Password" class="form-label text-secondary small fw-semibold">
+                                <i class="fa-solid fa-key text-primary me-1"></i> Master Password
+                            </label>
+                            <input asp-for="Password" type="password" class="form-control bg-transparent text-white border-secondary py-2" placeholder="Enter administrator credentials" style="border-color: var(--border-color) !important; color: #fff;" />
+                            <span asp-validation-for="Password" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Remember Me -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input asp-for="RememberMe" class="form-check-input bg-transparent border-secondary" type="checkbox" id="rememberMeAdmin" style="border-color: var(--border-color) !important;" />
+                                <label asp-for="RememberMe" class="form-check-label text-secondary small" for="rememberMeAdmin">
+                                    Remember administrative session
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" class="btn btn-primary-custom w-100 py-3 fw-semibold">
+                            <i class="fa-solid fa-arrow-right-to-bracket me-2"></i>Access Administrative Console
+                        </button>
+                    </form>
+
+                    <!-- Security Audit Notice -->
+                    <div class="text-center mt-4 pt-3 border-top" style="border-color: rgba(255, 255, 255, 0.08) !important;">
+                        <span class="text-secondary small" style="font-size: 0.8rem;">
+                            <i class="fa-solid fa-triangle-exclamation text-warning me-1"></i>
+                            High-Privilege Gateway: All administrative actions are audit-logged.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Academic Note -->
+                <div class="text-center text-muted small mt-4" style="font-size: 0.8rem;">
+                    <i class="fa-solid fa-circle-info me-1"></i> CrimeTrack AI is an academic project prototype. Default: <code>admin@crimetrackai.demo</code>.
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
