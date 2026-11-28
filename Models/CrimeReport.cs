@@ -48,4 +48,11 @@ public class CrimeReport
 
     // Navigation property: One CrimeReport has many Evidence records
     public ICollection<Evidence> Evidences { get; set; } = new List<Evidence>();
+
+    // Assignment relationship: One complaint can be assigned to only one police officer at a time
+    [Display(Name = "Assigned Police Officer")]
+    public int? AssignedPoliceOfficerId { get; set; }
+
+    [ForeignKey(nameof(AssignedPoliceOfficerId))]
+    public PoliceOfficer? AssignedPoliceOfficer { get; set; }
 }

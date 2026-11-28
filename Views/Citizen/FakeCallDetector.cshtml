@@ -1,0 +1,374 @@
+@model CrimeTrackAI.Models.FakeCallDetectorViewModel
+
+@{
+    ViewData["Title"] = "Fake Call Analyzer & Reporter";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+
+        <!-- Back Link -->
+        <div class="mb-4">
+            <a asp-controller="Citizen" asp-action="Dashboard"
+               class="btn btn-outline-light btn-sm px-3 py-2"
+               style="border-color: var(--border-color); background: rgba(255, 255, 255, 0.03);">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8">
+
+                <!-- Header Banner -->
+                <div class="text-center mb-4">
+                    <div class="stat-badge mb-3" style="border-color: rgba(6, 182, 212, 0.4); background: rgba(6, 182, 212, 0.08); color: #22d3ee;">
+                        <i class="fa-solid fa-phone-slash"></i>
+                        <span>AI Scam Call Risk Check</span>
+                    </div>
+                    <h1 class="hero-title fs-2 mb-2">
+                        Fake Call <span class="text-white">Analyzer &amp; Reporter</span>
+                    </h1>
+                    <p class="text-secondary small max-w-xl mx-auto">
+                        Evaluate suspicious phone calls for common scam indicators and optionally file a formal report.
+                    </p>
+                </div>
+
+                <!-- Important Web Limitation Notice -->
+                <div class="alert d-flex align-items-start gap-3 mb-4 px-4 py-3"
+                     style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 12px;">
+                    <i class="fa-solid fa-circle-info fs-5 mt-1" style="color: #60a5fa;"></i>
+                    <div class="small text-light">
+                        <strong>Manual Call Check Tool:</strong> This web application cannot automatically intercept, listen to, record, or detect live phone calls on your device. Enter the call details manually below to run an advisory risk assessment.
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="glass-card p-4 p-md-5">
+                    <form asp-controller="Citizen" asp-action="SubmitFakeCallReport" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-4" role="alert"></div>
+
+                        @if (TempData["ErrorMessage"] != null)
+                        {
+                            <div class="alert d-flex align-items-center gap-3 mb-4 px-4 py-3"
+                                 style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 12px;" role="alert">
+                                <i class="fa-solid fa-triangle-exclamation fs-5" style="color: #ef4444;"></i>
+                                <span class="text-white fw-medium">@TempData["ErrorMessage"]</span>
+                            </div>
+                        }
+
+                        <div class="row g-3">
+
+                            <!-- Caller Phone Number (Optional) -->
+                            <div class="col-md-6">
+                                <label asp-for="CallerNumber" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-phone me-1" style="color: #22d3ee;"></i> Caller Phone Number <span class="text-muted fw-normal">(Optional)</span>
+                                </label>
+                                <input asp-for="CallerNumber" class="form-control bg-transparent text-white border-secondary py-2"
+                                       placeholder="e.g., +91 98XXXXXX10"
+                                       style="border-color: var(--border-color) !important; color: #fff;" />
+                                <span asp-validation-for="CallerNumber" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Approximate Amount Lost (Optional) -->
+                            <div class="col-md-6">
+                                <label asp-for="AmountLost" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-indian-rupee-sign me-1" style="color: #22d3ee;"></i> Approximate Amount Lost (₹) <span class="text-muted fw-normal">(Optional)</span>
+                                </label>
+                                <input asp-for="AmountLost" type="number" step="0.01" min="0" placeholder="0.00"
+                                       class="form-control bg-transparent text-white border-secondary py-2"
+                                       style="border-color: var(--border-color) !important; color: #fff;" />
+                                <span asp-validation-for="AmountLost" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Organization / Person Impersonated -->
+                            <div class="col-md-6">
+                                <label asp-for="ClaimedIdentity" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-user-tie me-1" style="color: #22d3ee;"></i> Organization / Person Impersonated
+                                </label>
+                                <select asp-for="ClaimedIdentity"
+                                        class="form-select bg-transparent text-white border-secondary py-2"
+                                        style="border-color: var(--border-color) !important; color: #fff; background-color: var(--bg-primary) !important;">
+                                    <option value="" disabled selected style="background-color: var(--bg-primary);">Select Claimed Identity</option>
+                                    <option value="Bank" style="background-color: var(--bg-primary);">Bank / Financial Institution</option>
+                                    <option value="Police" style="background-color: var(--bg-primary);">Police / Law Enforcement</option>
+                                    <option value="Government" style="background-color: var(--bg-primary);">Government / Tax / Customs</option>
+                                    <option value="Courier" style="background-color: var(--bg-primary);">Courier / Delivery Service</option>
+                                    <option value="Telecom" style="background-color: var(--bg-primary);">Telecom / Utility Provider</option>
+                                    <option value="Other" style="background-color: var(--bg-primary);">Other</option>
+                                </select>
+                                <span asp-validation-for="ClaimedIdentity" class="text-danger small"></span>
+                            </div>
+
+                            <!-- What the Caller Demanded -->
+                            <div class="col-md-6">
+                                <label asp-for="DemandedAction" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-hand-holding-dollar me-1" style="color: #22d3ee;"></i> What the Caller Demanded
+                                </label>
+                                <select asp-for="DemandedAction"
+                                        class="form-select bg-transparent text-white border-secondary py-2"
+                                        style="border-color: var(--border-color) !important; color: #fff; background-color: var(--bg-primary) !important;">
+                                    <option value="" disabled selected style="background-color: var(--bg-primary);">Select Demanded Action</option>
+                                    <option value="OTP" style="background-color: var(--bg-primary);">OTP (One-Time Password)</option>
+                                    <option value="UPI PIN" style="background-color: var(--bg-primary);">UPI PIN</option>
+                                    <option value="CVV / Card Details" style="background-color: var(--bg-primary);">CVV / Card Details</option>
+                                    <option value="Payment / Money Transfer" style="background-color: var(--bg-primary);">Payment / Money Transfer</option>
+                                    <option value="Screen Sharing / Remote Access" style="background-color: var(--bg-primary);">Screen Sharing / Remote Access App</option>
+                                    <option value="Personal Details" style="background-color: var(--bg-primary);">Personal / KYC Details</option>
+                                    <option value="Other" style="background-color: var(--bg-primary);">Other</option>
+                                </select>
+                                <span asp-validation-for="DemandedAction" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Call Description / Transcript -->
+                            <div class="col-12">
+                                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-1">
+                                    <label asp-for="CallSummary" class="form-label text-secondary small fw-semibold mb-0">
+                                        <i class="fa-solid fa-comment-dots me-1" style="color: #22d3ee;"></i> Call Description or Transcript
+                                    </label>
+                                    <button type="button" id="analyzeCallBtn"
+                                            class="btn btn-sm px-3 py-1 fw-semibold"
+                                            style="background: linear-gradient(135deg, rgba(6,182,212,0.22) 0%, rgba(59,130,246,0.25) 100%); border: 1px solid rgba(6,182,212,0.5); color: #22d3ee; border-radius: 6px;">
+                                        <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Analyze Suspicious Call (AI)
+                                    </button>
+                                </div>
+                                <textarea asp-for="CallSummary" rows="4"
+                                          class="form-control bg-transparent text-white border-secondary py-2"
+                                          style="border-color: var(--border-color) !important; color: #fff; resize: vertical;"
+                                          placeholder="Describe what the caller said, any threats or urgency used, and what information or payment they requested..."></textarea>
+                                <span asp-validation-for="CallSummary" class="text-danger small"></span>
+                            </div>
+
+                        </div>
+
+                        <!-- Inline AI Risk Assessment Panel -->
+                        <div id="callAiBox" class="mt-4 p-4 rounded d-none"
+                             style="background: rgba(6, 182, 212, 0.05); border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 12px;">
+
+                            <div id="callAiError" class="d-none text-danger small mb-0">
+                                <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                                <span id="callAiErrorText"></span>
+                            </div>
+
+                            <div id="callAiResult" class="d-none">
+                                <!-- Advisory Notice Banner -->
+                                <div class="p-2 px-3 rounded mb-3 small" style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3); color: #fcd34d;">
+                                    <i class="fa-solid fa-circle-info me-1"></i>
+                                    <strong>Advisory Notice:</strong> AI analysis is advisory only and does not establish that a caller is guilty or that fraud definitely occurred.
+                                </div>
+
+                                <!-- Risk Score & Level -->
+                                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span id="callRiskBadge" class="badge px-3 py-2 rounded-pill small"></span>
+                                        <span class="badge px-3 py-2 rounded-pill small" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #fff;">
+                                            Risk Score: <strong id="callRiskScore">0</strong>/100
+                                        </span>
+                                    </div>
+                                    <small id="callAiSource" class="text-info fw-medium" style="font-size: 0.75rem;"></small>
+                                </div>
+
+                                <!-- Explanation -->
+                                <p id="callAiExplanation" class="text-light small mb-3" style="line-height: 1.6;"></p>
+
+                                <div class="row g-3">
+                                    <!-- Matched Warning Signs -->
+                                    <div class="col-md-6">
+                                        <div class="p-3 rounded h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                                            <h6 class="text-white small fw-semibold text-uppercase mb-2" style="letter-spacing: 0.04em;">
+                                                <i class="fa-solid fa-triangle-exclamation me-1 text-warning"></i>Matched Warning Signs
+                                            </h6>
+                                            <ul id="callRedFlagsList" class="text-secondary small mb-0 ps-3" style="line-height: 1.6;"></ul>
+                                        </div>
+                                    </div>
+
+                                    <!-- Safety Guidance -->
+                                    <div class="col-md-6">
+                                        <div class="p-3 rounded h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                                            <h6 class="text-white small fw-semibold text-uppercase mb-2" style="letter-spacing: 0.04em;">
+                                                <i class="fa-solid fa-shield-check me-1 text-success"></i>Safety Guidance
+                                            </h6>
+                                            <ul id="callSafetyGuidanceList" class="text-secondary small mb-0 ps-3" style="line-height: 1.6;"></ul>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Keywords -->
+                                <div id="callKeywordsWrapper" class="mt-3 d-none">
+                                    <span class="text-secondary small me-1">Indicators Detected:</span>
+                                    <span id="callKeywordsList" class="d-inline-flex flex-wrap gap-1"></span>
+                                </div>
+
+                                <div class="mt-3 pt-2 border-top" style="border-color: rgba(255,255,255,0.06) !important;">
+                                    <small id="callAiAdvisoryFooter" class="text-secondary" style="font-size: 0.75rem;"></small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Submit Report Action -->
+                        <div class="mt-4 pt-3 border-top" style="border-color: rgba(255,255,255,0.06) !important;">
+                            <div class="d-flex flex-column flex-sm-row gap-2">
+                                <button type="submit"
+                                        class="btn px-4 py-2 fw-semibold"
+                                        style="background: linear-gradient(135deg, rgba(245,158,11,0.3) 0%, rgba(217,119,6,0.4) 100%); border: 1px solid rgba(245,158,11,0.5); color: #fbbf24; border-radius: 8px;">
+                                    <i class="fa-solid fa-paper-plane me-2"></i>Submit Fake Call Report
+                                </button>
+                                <a asp-controller="Citizen" asp-action="MyCyberFraudReports"
+                                   class="btn px-4 py-2 fw-semibold"
+                                   style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.75); border-radius: 8px;">
+                                    View My Reports
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="glass-card mt-4 border-warning text-center" style="background: rgba(255, 193, 7, 0.02);">
+                    <p class="text-warning small mb-0" style="font-size: 0.8rem;">
+                        <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                        <strong>Helpline Notice:</strong> For active financial or cyber fraud, dial <strong>1930</strong> immediately.
+                        CrimeTrack AI is an academic prototype for educational purposes only.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        (function () {
+            const analyzeBtn = document.getElementById('analyzeCallBtn');
+            const summaryInput = document.getElementById('CallSummary');
+            const claimedInput = document.getElementById('ClaimedIdentity');
+            const demandedInput = document.getElementById('DemandedAction');
+            const aiBox = document.getElementById('callAiBox');
+            const aiError = document.getElementById('callAiError');
+            const aiErrorText = document.getElementById('callAiErrorText');
+            const aiResult = document.getElementById('callAiResult');
+            const riskBadge = document.getElementById('callRiskBadge');
+            const riskScore = document.getElementById('callRiskScore');
+            const aiSource = document.getElementById('callAiSource');
+            const aiExplanation = document.getElementById('callAiExplanation');
+            const redFlagsList = document.getElementById('callRedFlagsList');
+            const safetyList = document.getElementById('callSafetyGuidanceList');
+            const keywordsWrapper = document.getElementById('callKeywordsWrapper');
+            const keywordsList = document.getElementById('callKeywordsList');
+            const advisoryFooter = document.getElementById('callAiAdvisoryFooter');
+
+            function showError(msg) {
+                aiBox.classList.remove('d-none');
+                aiResult.classList.add('d-none');
+                aiError.classList.remove('d-none');
+                aiErrorText.textContent = msg;
+            }
+
+            function renderList(ul, items, emptyText) {
+                ul.innerHTML = '';
+                if (Array.isArray(items) && items.length > 0) {
+                    items.forEach(item => {
+                        const li = document.createElement('li');
+                        li.textContent = item;
+                        ul.appendChild(li);
+                    });
+                } else {
+                    const li = document.createElement('li');
+                    li.textContent = emptyText;
+                    ul.appendChild(li);
+                }
+            }
+
+            function styleRiskBadge(level) {
+                const lower = (level || 'Low').toLowerCase();
+                riskBadge.className = 'badge px-3 py-2 rounded-pill small';
+                if (lower === 'high') {
+                    riskBadge.style.cssText = 'background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.5); color: #fca5a5;';
+                } else if (lower === 'medium') {
+                    riskBadge.style.cssText = 'background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.5); color: #fcd34d;';
+                } else {
+                    riskBadge.style.cssText = 'background: rgba(34,197,94,0.18); border: 1px solid rgba(34,197,94,0.5); color: #86efac;';
+                }
+                riskBadge.innerHTML = `<i class="fa-solid fa-shield-halved me-1"></i>Risk Level: <strong>${level || 'Low'}</strong>`;
+            }
+
+            analyzeBtn.addEventListener('click', async function () {
+                const callSummary = (summaryInput.value || '').trim();
+                if (!callSummary) {
+                    showError('Please enter a call description or transcript before analyzing.');
+                    summaryInput.focus();
+                    return;
+                }
+
+                if (callSummary.length > 2000) {
+                    showError('Call description cannot exceed 2000 characters.');
+                    return;
+                }
+
+                const tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+                const token = tokenInput ? tokenInput.value : '';
+
+                const originalHtml = analyzeBtn.innerHTML;
+                analyzeBtn.disabled = true;
+                analyzeBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-1"></i> Analyzing...';
+
+                try {
+                    const response = await fetch('@Url.Action("AnalyzeFakeCall", "Citizen")', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'RequestVerificationToken': token
+                        },
+                        body: JSON.stringify({
+                            claimedIdentity: claimedInput.value || '',
+                            demandedAction: demandedInput.value || '',
+                            callSummary: callSummary
+                        })
+                    });
+
+                    const data = await response.json();
+                    if (!response.ok || !data.success) {
+                        showError(data.message || 'Unable to analyze call details right now.');
+                        return;
+                    }
+
+                    aiBox.classList.remove('d-none');
+                    aiError.classList.add('d-none');
+                    aiResult.classList.remove('d-none');
+
+                    styleRiskBadge(data.riskLevel);
+                    riskScore.textContent = typeof data.riskScore === 'number' ? data.riskScore : 0;
+                    aiSource.textContent = data.source ? `Source: ${data.source}` : '';
+                    aiExplanation.textContent = data.explanation || '';
+
+                    renderList(redFlagsList, data.redFlagsDetected, 'No specific scam red flags matched.');
+                    renderList(safetyList, data.safetyGuidance, 'Always verify unknown callers independently.');
+
+                    keywordsList.innerHTML = '';
+                    if (Array.isArray(data.importantKeywords) && data.importantKeywords.length > 0) {
+                        keywordsWrapper.classList.remove('d-none');
+                        data.importantKeywords.forEach(kw => {
+                            const span = document.createElement('span');
+                            span.className = 'badge px-2 py-1';
+                            span.style.cssText = 'background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; font-weight: 500;';
+                            span.textContent = kw;
+                            keywordsList.appendChild(span);
+                        });
+                    } else {
+                        keywordsWrapper.classList.add('d-none');
+                    }
+
+                    advisoryFooter.textContent = data.advisoryNotice || 'Advisory risk check based solely on user-submitted details.';
+                } catch (err) {
+                    showError('A network error occurred while running AI call analysis.');
+                } finally {
+                    analyzeBtn.disabled = false;
+                    analyzeBtn.innerHTML = originalHtml;
+                }
+            });
+        })();
+    </script>
+}

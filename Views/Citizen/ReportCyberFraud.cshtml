@@ -1,0 +1,140 @@
+@model CrimeTrackAI.Models.CyberFraudReport
+
+@{
+    ViewData["Title"] = "Report Cyber Fraud";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+
+        <!-- Back Link -->
+        <div class="mb-4">
+            <a asp-controller="Citizen" asp-action="Dashboard"
+               class="btn btn-outline-light btn-sm px-3 py-2"
+               style="border-color: var(--border-color); background: rgba(255, 255, 255, 0.03);">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-9 col-xl-8">
+
+                <!-- Header Banner -->
+                <div class="text-center mb-4">
+                    <div class="stat-badge mb-3" style="border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.08); color: #f59e0b;">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span>Cyber Fraud Reporting</span>
+                    </div>
+                    <h1 class="hero-title fs-2 mb-2">
+                        Report <span class="text-white">Cyber Fraud</span>
+                    </h1>
+                    <p class="text-secondary small max-w-xl mx-auto">
+                        Submit details of online fraud, phishing, UPI scams, or other cyber incidents securely.
+                    </p>
+                </div>
+
+                <!-- Form Card -->
+                <div class="glass-card p-4 p-md-5">
+                    <form asp-action="ReportCyberFraud" method="post" novalidate>
+                        @Html.AntiForgeryToken()
+
+                        <!-- Validation Summary -->
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-4" role="alert"></div>
+
+                        @if (TempData["ErrorMessage"] != null)
+                        {
+                            <div class="alert d-flex align-items-center gap-3 mb-4 px-4 py-3"
+                                 style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 12px;" role="alert">
+                                <i class="fa-solid fa-triangle-exclamation fs-5" style="color: #ef4444;"></i>
+                                <span class="text-white fw-medium">@TempData["ErrorMessage"]</span>
+                            </div>
+                        }
+
+                        <div class="row g-3">
+
+                            <!-- Fraud Type Dropdown -->
+                            <div class="col-md-6">
+                                <label asp-for="FraudType" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-tag me-1" style="color: #f59e0b;"></i> Fraud Category
+                                </label>
+                                <select asp-for="FraudType"
+                                        class="form-select bg-transparent text-white border-secondary py-2"
+                                        style="border-color: var(--border-color) !important; color: #fff; background-color: var(--bg-primary) !important;">
+                                    <option value="" disabled selected style="background-color: var(--bg-primary);">Select Fraud Category</option>
+                                    <option value="UPI / Payment Fraud" style="background-color: var(--bg-primary);">UPI / Payment Fraud</option>
+                                    <option value="Phishing / Email Scam" style="background-color: var(--bg-primary);">Phishing / Email Scam</option>
+                                    <option value="Online Shopping Fraud" style="background-color: var(--bg-primary);">Online Shopping Fraud</option>
+                                    <option value="Banking / Card Fraud" style="background-color: var(--bg-primary);">Banking / Card Fraud</option>
+                                    <option value="Social Media Fraud" style="background-color: var(--bg-primary);">Social Media Fraud</option>
+                                    <option value="Investment / Crypto Scam" style="background-color: var(--bg-primary);">Investment / Crypto Scam</option>
+                                    <option value="Job / Employment Scam" style="background-color: var(--bg-primary);">Job / Employment Scam</option>
+                                    <option value="Identity Theft" style="background-color: var(--bg-primary);">Identity Theft</option>
+                                    <option value="Ransomware / Malware" style="background-color: var(--bg-primary);">Ransomware / Malware</option>
+                                    <option value="OTP / SIM Swap Fraud" style="background-color: var(--bg-primary);">OTP / SIM Swap Fraud</option>
+                                    <option value="Other Cyber Fraud" style="background-color: var(--bg-primary);">Other Cyber Fraud</option>
+                                </select>
+                                <span asp-validation-for="FraudType" class="text-danger small"></span>
+                            </div>
+
+                            <!-- Amount Lost -->
+                            <div class="col-md-6">
+                                <label asp-for="AmountLost" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-indian-rupee-sign me-1" style="color: #f59e0b;"></i> Amount Lost (₹)
+                                </label>
+                                <input asp-for="AmountLost" type="number" step="0.01" min="0" placeholder="0.00"
+                                       class="form-control bg-transparent text-white border-secondary py-2"
+                                       style="border-color: var(--border-color) !important; color: #fff;" />
+                                <span asp-validation-for="AmountLost" class="text-danger small"></span>
+                                <small class="text-muted d-block mt-1">Enter 0 if no monetary loss occurred.</small>
+                            </div>
+
+                            <!-- Suspect Details -->
+                            <div class="col-12">
+                                <label asp-for="SuspectDetails" class="form-label text-secondary small fw-semibold">
+                                    <i class="fa-solid fa-user-secret me-1" style="color: #f59e0b;"></i> Suspect Details <span class="text-muted fw-normal">(Optional)</span>
+                                </label>
+                                <textarea asp-for="SuspectDetails" rows="4"
+                                          class="form-control bg-transparent text-white border-secondary py-2"
+                                          style="border-color: var(--border-color) !important; color: #fff; resize: vertical;"
+                                          placeholder="UPI ID, phone number, email, website URL, social media profile, transaction reference, or any other suspect information..."></textarea>
+                                <span asp-validation-for="SuspectDetails" class="text-danger small"></span>
+                                <small class="text-muted d-block mt-1">Include transaction IDs, UPI handles, phone numbers, URLs, or any identifying details.</small>
+                            </div>
+
+                        </div>
+
+                        <!-- Submit Section -->
+                        <div class="mt-4 pt-3 border-top" style="border-color: rgba(255,255,255,0.06) !important;">
+                            <div class="d-flex flex-column flex-sm-row gap-2">
+                                <button type="submit"
+                                        class="btn px-4 py-2 fw-semibold"
+                                        style="background: linear-gradient(135deg, rgba(245,158,11,0.3) 0%, rgba(217,119,6,0.4) 100%); border: 1px solid rgba(245,158,11,0.5); color: #fbbf24; border-radius: 8px;">
+                                    <i class="fa-solid fa-paper-plane me-2"></i>Submit Fraud Report
+                                </button>
+                                <a asp-controller="Citizen" asp-action="Dashboard"
+                                   class="btn px-4 py-2 fw-semibold"
+                                   style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); border-radius: 8px;">
+                                    Cancel
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Disclaimer -->
+                <div class="glass-card mt-4 border-warning text-center" style="background: rgba(255, 193, 7, 0.02);">
+                    <p class="text-warning small mb-0" style="font-size: 0.8rem;">
+                        <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                        <strong>Important:</strong> For immediate assistance with ongoing cyber fraud, call the National Cyber Crime Helpline at <strong>1930</strong>.
+                        CrimeTrack AI is an academic project prototype for educational purposes only.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

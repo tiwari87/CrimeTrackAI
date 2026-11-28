@@ -73,6 +73,9 @@ namespace CrimeTrackAI.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
+                    b.Property<int?>("AssignedPoliceOfficerId")
+                        .HasColumnType("int");
+
                     b.Property<int>("CitizenId")
                         .HasColumnType("int");
 
@@ -107,6 +110,8 @@ namespace CrimeTrackAI.Migrations
                         .HasColumnType("nvarchar(30)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("AssignedPoliceOfficerId");
 
                     b.HasIndex("CitizenId");
 
@@ -524,11 +529,18 @@ namespace CrimeTrackAI.Migrations
 
             modelBuilder.Entity("CrimeTrackAI.Models.CrimeReport", b =>
                 {
+                    b.HasOne("CrimeTrackAI.Models.PoliceOfficer", "AssignedPoliceOfficer")
+                        .WithMany()
+                        .HasForeignKey("AssignedPoliceOfficerId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.HasOne("CrimeTrackAI.Models.Citizen", "Citizen")
                         .WithMany()
                         .HasForeignKey("CitizenId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("AssignedPoliceOfficer");
 
                     b.Navigation("Citizen");
                 });

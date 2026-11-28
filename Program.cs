@@ -25,6 +25,9 @@ builder.Services.AddDefaultIdentity<IdentityUser>(options => {
 
 // Register Application Services
 builder.Services.AddScoped<IEvidenceService, EvidenceService>();
+builder.Services.Configure<AiSettings>(builder.Configuration.GetSection(AiSettings.SectionName));
+builder.Services.AddHttpClient<IAiAnalysisService, AiAnalysisService>();
+builder.Services.AddScoped<INcrbAnalyticsService, NcrbAnalyticsService>();
 
 builder.Services.AddControllersWithViews();
 builder.Services.AddRazorPages(); // Required for ASP.NET Core Identity default Razor Pages

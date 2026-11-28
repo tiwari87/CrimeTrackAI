@@ -1,0 +1,549 @@
+@model CrimeTrackAI.Models.CrimeReport
+
+@{
+    ViewData["Title"] = $"Case Dossier #CR-{Model.Id:D5}";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+
+        <!-- Top Navigation Bar -->
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-4">
+            <a asp-controller="Police" asp-action="Index" class="btn btn-outline-light btn-sm px-3 py-2 align-self-start" style="border-color: var(--border-color); background: rgba(255, 255, 255, 0.03);">
+                <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+            </a>
+
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge px-3 py-2 rounded-pill" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.35); color: var(--accent-cyan);">
+                    <i class="fa-solid fa-id-badge me-1"></i> Officer: @(ViewBag.OfficerName ?? "Assigned Officer") (@(ViewBag.BadgeNumber ?? "N/A"))
+                </span>
+            </div>
+        </div>
+
+        @* ── Feedback Banners ──────────────────────────────────────────────── *@
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert d-flex align-items-center gap-3 mb-4 px-4 py-3"
+                 style="background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 12px;" role="alert">
+                <i class="fa-solid fa-circle-check fs-5" style="color: #22c55e;"></i>
+                <span class="text-white fw-medium">@TempData["SuccessMessage"]</span>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert d-flex align-items-center gap-3 mb-4 px-4 py-3"
+                 style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 12px;" role="alert">
+                <i class="fa-solid fa-triangle-exclamation fs-5" style="color: #ef4444;"></i>
+                <span class="text-white fw-medium">@TempData["ErrorMessage"]</span>
+            </div>
+        }
+
+        <!-- Case Dossier Header Card -->
+        <div class="glass-card mb-4 p-4 p-lg-5" style="border-color: rgba(6, 182, 212, 0.25); background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(14, 116, 144, 0.15) 100%);">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="stat-badge mb-2" style="border-color: rgba(6, 182, 212, 0.4); background: rgba(6, 182, 212, 0.08); color: var(--accent-cyan);">
+                        <i class="fa-solid fa-folder-closed"></i>
+                        <span>Official Case File</span>
+                    </div>
+                    <h1 class="hero-title fs-2 mb-2">
+                        Case <span class="text-white">#CR-@Model.Id.ToString("D5")</span>
+                    </h1>
+                    <p class="text-secondary mb-3 small">
+                        <strong>Crime Category:</strong> <span class="text-white fw-semibold">@Model.CrimeType</span> &bull;
+                        <strong>Logged On:</strong> @Model.CreatedAt.ToString("dd MMMM yyyy, hh:mm tt")
+                    </p>
+                </div>
+
+                <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
+                    <div class="d-inline-flex flex-column align-items-lg-end gap-2">
+                        <span class="small text-secondary">Investigation Status:</span>
+                        @switch (Model.Status)
+                        {
+                            case "Complaint Received":
+                            case "Assigned to Officer":
+                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill fs-6">
+                                    <i class="fa-solid fa-file-circle-check me-1"></i> @Model.Status
+                                </span>
+                                break;
+
+                            case "Under Review":
+                                <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-3 py-2 rounded-pill fs-6">
+                                    <i class="fa-solid fa-clock-rotate-left me-1"></i> Under Review
+                                </span>
+                                break;
+
+                            case "Investigation in Progress":
+                            case "Under Investigation":
+                                <span class="badge px-3 py-2 rounded-pill fs-6" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.4); color: var(--accent-cyan);">
+                                    <i class="fa-solid fa-magnifying-glass me-1"></i> Investigation in Progress
+                                </span>
+                                break;
+
+                            case "Case Closed":
+                            case "Resolved":
+                                <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill fs-6">
+                                    <i class="fa-solid fa-circle-check me-1"></i> Case Closed
+                                </span>
+                                break;
+
+                            default:
+                                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-3 py-2 rounded-pill fs-6">
+                                    <i class="fa-solid fa-circle-info me-1"></i> @Model.Status
+                                </span>
+                                break;
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Left Column: Incident Details & Evidence Docket -->
+            <div class="col-lg-8">
+
+                <!-- Incident Details Card -->
+                <div class="glass-card p-4 p-md-5 mb-4" style="border-color: rgba(6, 182, 212, 0.2);">
+                    <h4 class="fw-bold text-white mb-4">
+                        <i class="fa-solid fa-file-lines me-2" style="color: var(--accent-cyan);"></i>Incident Details
+                    </h4>
+
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <span class="text-secondary small d-block">Location of Occurrence</span>
+                            <span class="text-white fw-medium fs-6">
+                                <i class="fa-solid fa-location-dot text-danger me-1"></i>@Model.IncidentLocation
+                            </span>
+                        </div>
+
+                        <div class="col-md-6">
+                            <span class="text-secondary small d-block">Incident Date</span>
+                            <span class="text-white fw-medium fs-6">
+                                <i class="fa-solid fa-calendar text-primary me-1"></i>@Model.IncidentDate.ToString("dd MMMM yyyy")
+                            </span>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="border-top pt-3" style="border-color: rgba(255, 255, 255, 0.08) !important;">
+                                <span class="text-secondary small d-block mb-2">Complainant's Description of Incident</span>
+                                <div class="p-3 rounded text-light" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06); line-height: 1.7; white-space: pre-wrap;">
+                                    @Model.Description
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Investigation Insights Card -->
+                <div class="glass-card p-4 p-md-5 mb-4" style="border-color: rgba(168, 85, 247, 0.25);">
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                        <div>
+                            <h4 class="fw-bold text-white mb-1">
+                                <i class="fa-solid fa-brain me-2" style="color: #c084fc;"></i>AI Investigation Insights
+                            </h4>
+                            <p class="text-secondary small mb-0">
+                                Generate preliminary observations and keywords from the incident description.
+                            </p>
+                        </div>
+                        <button type="button"
+                                id="analyzeCrimeBtn"
+                                class="btn btn-sm px-3 py-2 fw-semibold"
+                                style="background: linear-gradient(135deg, rgba(168,85,247,0.25) 0%, rgba(126,34,206,0.35) 100%); border: 1px solid rgba(168,85,247,0.5); color: #e9d5ff; border-radius: 8px;">
+                            <i class="fa-solid fa-wand-magic-sparkles me-2"></i>Analyze Crime Description
+                        </button>
+                    </div>
+
+                    <div id="policeAiErrorAlert" class="alert d-none align-items-center gap-2 mb-0 px-3 py-2 small"
+                         style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 8px; color: #fca5a5;" role="alert">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span id="policeAiErrorText"></span>
+                    </div>
+
+                    <div id="policeAiResultBox" class="d-none mt-3 pt-3 border-top" style="border-color: rgba(255, 255, 255, 0.08) !important;">
+                        <!-- Advisory Warning Banner -->
+                        <div class="p-2 px-3 rounded mb-3 small" style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.3); color: #fcd34d;">
+                            <i class="fa-solid fa-circle-info me-1"></i>
+                            <strong>Advisory Notice:</strong> AI-generated preliminary suggestions only — not verified facts or legal conclusions.
+                        </div>
+
+                        <!-- Category & Urgency Pills -->
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <span class="badge px-3 py-2 rounded-pill small" style="background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.4); color: #d8b4fe;">
+                                <i class="fa-solid fa-tag me-1"></i>Suggested Category: <strong id="policeAiCategory"></strong>
+                            </span>
+                            <span id="policeAiUrgencyBadge" class="badge px-3 py-2 rounded-pill small"></span>
+                        </div>
+
+                        <!-- Summary Explanation -->
+                        <p id="policeAiExplanation" class="text-light small mb-3" style="line-height: 1.6;"></p>
+
+                        <div class="row g-3">
+                            <!-- Preliminary Observations -->
+                            <div class="col-md-6">
+                                <div class="p-3 rounded h-100" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06);">
+                                    <h6 class="text-white small fw-semibold text-uppercase mb-2" style="letter-spacing: 0.04em;">
+                                        <i class="fa-solid fa-magnifying-glass me-1 text-info"></i>Preliminary Observations
+                                    </h6>
+                                    <ul id="policeAiObservations" class="text-secondary small mb-0 ps-3" style="line-height: 1.6;"></ul>
+                                </div>
+                            </div>
+
+                            <!-- Suggested Investigation Focus -->
+                            <div class="col-md-6">
+                                <div class="p-3 rounded h-100" style="background: rgba(255, 255, 255, 0.02); border: 1px solid rgba(255, 255, 255, 0.06);">
+                                    <h6 class="text-white small fw-semibold text-uppercase mb-2" style="letter-spacing: 0.04em;">
+                                        <i class="fa-solid fa-list-check me-1 text-success"></i>Suggested Investigation Focus
+                                    </h6>
+                                    <ul id="policeAiNextSteps" class="text-secondary small mb-0 ps-3" style="line-height: 1.6;"></ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Important Keywords -->
+                        <div id="policeAiKeywordsWrapper" class="mt-3 d-none">
+                            <span class="text-secondary small d-block mb-1">Important Keywords:</span>
+                            <div id="policeAiKeywordsList" class="d-flex flex-wrap gap-1"></div>
+                        </div>
+
+                        <!-- Footer: Source & Advisory -->
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-2 border-top" style="border-color: rgba(255, 255, 255, 0.06) !important;">
+                            <small id="policeAiAdvisoryText" class="text-secondary" style="font-size: 0.75rem;"></small>
+                            <small id="policeAiSourceBadge" class="text-info fw-medium" style="font-size: 0.75rem;"></small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Evidence Files Docket Card -->
+                <div class="glass-card p-4 p-md-5" style="border-color: rgba(6, 182, 212, 0.2);">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold text-white mb-0">
+                            <i class="fa-solid fa-paperclip me-2" style="color: var(--accent-cyan);"></i>Attached Evidence
+                        </h4>
+                        <span class="badge px-3 py-2 rounded-pill small" style="background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.3); color: var(--accent-cyan);">
+                            @(Model.Evidences?.Count ?? 0) Attachment(s)
+                        </span>
+                    </div>
+
+                    @if (Model.Evidences == null || !Model.Evidences.Any())
+                    {
+                        <div class="text-center p-4 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(255, 255, 255, 0.1);">
+                            <i class="fa-solid fa-folder-open text-secondary fs-3 mb-2"></i>
+                            <p class="text-secondary small mb-0">No digital evidence files were uploaded with this incident report.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover align-middle mb-0" style="background: transparent;">
+                                <thead>
+                                    <tr class="text-secondary small text-uppercase" style="background: rgba(255, 255, 255, 0.02); border-color: rgba(255, 255, 255, 0.08);">
+                                        <th scope="col" class="py-3 px-3">File Name</th>
+                                        <th scope="col" class="py-3 px-3">Type</th>
+                                        <th scope="col" class="py-3 px-3">Uploaded At</th>
+                                        <th scope="col" class="py-3 px-3">Security Status</th>
+                                        <th scope="col" class="py-3 px-3 text-end">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var evidence in Model.Evidences)
+                                    {
+                                        <tr style="border-color: rgba(255, 255, 255, 0.05) !important;">
+                                            <td class="py-3 px-3">
+                                                <span class="text-white fw-medium">
+                                                    <i class="fa-solid fa-file text-info me-2"></i>@evidence.FileName
+                                                </span>
+                                            </td>
+                                            <td class="py-3 px-3">
+                                                <span class="badge bg-secondary-subtle text-light border border-secondary px-2 py-1 small text-uppercase">
+                                                    @evidence.FileType
+                                                </span>
+                                            </td>
+                                            <td class="py-3 px-3">
+                                                <span class="text-secondary small">
+                                                    @evidence.UploadedAt.ToString("dd MMM yyyy, hh:mm tt")
+                                                </span>
+                                            </td>
+                                            <td class="py-3 px-3">
+                                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 small">
+                                                    <i class="fa-solid fa-shield-check me-1"></i> Verified Stored
+                                                </span>
+                                            </td>
+                                            <td class="py-3 px-3 text-end">
+                                                <a asp-controller="Police"
+                                                   asp-action="DownloadEvidence"
+                                                   asp-route-id="@evidence.Id"
+                                                   class="btn btn-sm px-3 py-1"
+                                                   style="background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.4); color: var(--accent-cyan); border-radius: 6px; font-size: 0.75rem;"
+                                                   title="Download @evidence.FileName">
+                                                    <i class="fa-solid fa-download me-1"></i>Download
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+
+            </div>
+
+            <!-- Right Column: Complainant Information & Station Assignment -->
+            <div class="col-lg-4">
+
+                <!-- Complainant Profile Card -->
+                <div class="glass-card p-4 mb-4" style="border-color: rgba(6, 182, 212, 0.2);">
+                    <h5 class="fw-bold text-white mb-3">
+                        <i class="fa-solid fa-user-shield me-2 text-primary"></i>Complainant Profile
+                    </h5>
+
+                    @if (Model.Citizen != null)
+                    {
+                        <div class="d-flex flex-column gap-3">
+                            <div>
+                                <span class="text-secondary small d-block">Full Legal Name</span>
+                                <span class="text-white fw-semibold">@Model.Citizen.FullName</span>
+                            </div>
+
+                            <div>
+                                <span class="text-secondary small d-block">Phone Number</span>
+                                <span class="text-white">
+                                    <i class="fa-solid fa-phone text-primary me-1"></i>@Model.Citizen.PhoneNumber
+                                </span>
+                            </div>
+
+                            <div>
+                                <span class="text-secondary small d-block">Email Address</span>
+                                <span class="text-white">
+                                    <i class="fa-solid fa-envelope text-primary me-1"></i>@Model.Citizen.Email
+                                </span>
+                            </div>
+
+                            <div>
+                                <span class="text-secondary small d-block">Residential Address</span>
+                                <span class="text-white small">
+                                    <i class="fa-solid fa-location-dot text-primary me-1"></i>@Model.Citizen.Address
+                                </span>
+                            </div>
+
+                            <div class="row g-2 pt-2 border-top" style="border-color: rgba(255, 255, 255, 0.08) !important;">
+                                <div class="col-6">
+                                    <span class="text-secondary small d-block">Gender</span>
+                                    <span class="text-white small">@Model.Citizen.Gender</span>
+                                </div>
+                                <div class="col-6">
+                                    <span class="text-secondary small d-block">Date of Birth</span>
+                                    <span class="text-white small">@Model.Citizen.DateOfBirth.ToString("dd MMM yyyy")</span>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-secondary small mb-0">Citizen details are not directly accessible for this report.</p>
+                    }
+                </div>
+
+                <!-- Assignment Metadata Card -->
+                <div class="glass-card p-4" style="border-color: rgba(6, 182, 212, 0.2);">
+                    <h5 class="fw-bold text-white mb-3">
+                        <i class="fa-solid fa-building-shield me-2" style="color: var(--accent-cyan);"></i>Station Assignment
+                    </h5>
+
+                    <div class="d-flex flex-column gap-2 small">
+                        <div class="d-flex justify-content-between py-1 border-bottom" style="border-color: rgba(255, 255, 255, 0.05) !important;">
+                            <span class="text-secondary">Assigned Officer</span>
+                            <span class="text-white fw-semibold">@(ViewBag.OfficerName ?? "Self")</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between py-1 border-bottom" style="border-color: rgba(255, 255, 255, 0.05) !important;">
+                            <span class="text-secondary">Badge Number</span>
+                            <span class="text-white">@(ViewBag.BadgeNumber ?? "N/A")</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between py-1 border-bottom" style="border-color: rgba(255, 255, 255, 0.05) !important;">
+                            <span class="text-secondary">Officer Rank</span>
+                            <span class="text-white">@(ViewBag.Rank ?? "N/A")</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between py-1">
+                            <span class="text-secondary">Police Station</span>
+                            <span class="text-white">@(ViewBag.PoliceStation ?? "N/A")</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Update Investigation Status Card -->
+                <div class="glass-card p-4 mt-4" style="border-color: rgba(6, 182, 212, 0.25); background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(14, 116, 144, 0.08) 100%);">
+                    <h5 class="fw-bold text-white mb-1">
+                        <i class="fa-solid fa-pen-to-square me-2" style="color: var(--accent-cyan);"></i>Update Investigation Status
+                    </h5>
+                    <p class="text-secondary small mb-3">Change the case status for this assigned complaint.</p>
+
+                    <form asp-controller="Police" asp-action="UpdateStatus" method="post" asp-antiforgery="true">
+                        <input type="hidden" name="id" value="@Model.Id" />
+
+                        <div class="mb-3">
+                            <label for="statusSelect" class="form-label text-secondary small text-uppercase" style="letter-spacing: 0.05em;">New Status</label>
+                            <select id="statusSelect"
+                                    name="status"
+                                    class="form-select"
+                                    style="background: rgba(255,255,255,0.04); border: 1px solid rgba(6,182,212,0.3); color: #fff; border-radius: 8px;"
+                                    required>
+                                @foreach (var s in new[]
+                                {
+                                    "Complaint Received",
+                                    "Under Review",
+                                    "Assigned to Officer",
+                                    "Investigation in Progress",
+                                    "Case Closed"
+                                })
+                                {
+                                    if (s == Model.Status)
+                                    {
+                                        <option value="@s" selected>@s</option>
+                                    }
+                                    else
+                                    {
+                                        <option value="@s">@s</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <button type="submit"
+                                class="btn w-100 py-2 fw-semibold"
+                                style="background: linear-gradient(135deg, rgba(6,182,212,0.25) 0%, rgba(14,116,144,0.35) 100%); border: 1px solid rgba(6,182,212,0.5); color: var(--accent-cyan); border-radius: 8px; transition: all 0.2s;">
+                            <i class="fa-solid fa-floppy-disk me-2"></i>Save Status Update
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Academic Disclaimer Footnote -->
+        <div class="glass-card mt-4 border-warning text-center" style="background: rgba(255, 193, 7, 0.02);">
+            <p class="text-warning small mb-0" style="font-size: 0.8rem;">
+                <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                <strong>Law Enforcement Terminal Note:</strong> CrimeTrack AI is an academic project prototype developed for educational purposes. All case files and police telemetry represent simulated records.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        (function () {
+            const analyzeBtn = document.getElementById('analyzeCrimeBtn');
+            const errorAlert = document.getElementById('policeAiErrorAlert');
+            const errorText = document.getElementById('policeAiErrorText');
+            const resultBox = document.getElementById('policeAiResultBox');
+            const categoryEl = document.getElementById('policeAiCategory');
+            const urgencyBadgeEl = document.getElementById('policeAiUrgencyBadge');
+            const explanationEl = document.getElementById('policeAiExplanation');
+            const observationsEl = document.getElementById('policeAiObservations');
+            const nextStepsEl = document.getElementById('policeAiNextSteps');
+            const keywordsWrapper = document.getElementById('policeAiKeywordsWrapper');
+            const keywordsList = document.getElementById('policeAiKeywordsList');
+            const advisoryTextEl = document.getElementById('policeAiAdvisoryText');
+            const sourceBadgeEl = document.getElementById('policeAiSourceBadge');
+
+            function showError(msg) {
+                resultBox.classList.add('d-none');
+                errorAlert.classList.remove('d-none');
+                errorAlert.classList.add('d-flex');
+                errorText.textContent = msg;
+            }
+
+            function renderList(ulElement, items, emptyFallback) {
+                ulElement.innerHTML = '';
+                if (Array.isArray(items) && items.length > 0) {
+                    items.forEach(item => {
+                        const li = document.createElement('li');
+                        li.textContent = item;
+                        ulElement.appendChild(li);
+                    });
+                } else {
+                    const li = document.createElement('li');
+                    li.textContent = emptyFallback;
+                    ulElement.appendChild(li);
+                }
+            }
+
+            function styleUrgencyBadge(level) {
+                const normalized = (level || 'Medium').toLowerCase();
+                urgencyBadgeEl.className = 'badge px-3 py-2 rounded-pill small';
+                if (normalized === 'high') {
+                    urgencyBadgeEl.style.cssText = 'background: rgba(239,68,68,0.15); border: 1px solid rgba(239,68,68,0.45); color: #fca5a5;';
+                } else if (normalized === 'low') {
+                    urgencyBadgeEl.style.cssText = 'background: rgba(34,197,94,0.15); border: 1px solid rgba(34,197,94,0.45); color: #86efac;';
+                } else {
+                    urgencyBadgeEl.style.cssText = 'background: rgba(245,158,11,0.15); border: 1px solid rgba(245,158,11,0.45); color: #fcd34d;';
+                }
+                urgencyBadgeEl.innerHTML = `<i class="fa-solid fa-gauge-high me-1"></i>Urgency: <strong>${level || 'Medium'}</strong>`;
+            }
+
+            analyzeBtn.addEventListener('click', async function () {
+                const tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+                const token = tokenInput ? tokenInput.value : '';
+
+                const originalHtml = analyzeBtn.innerHTML;
+                analyzeBtn.disabled = true;
+                analyzeBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Analyzing...';
+
+                try {
+                    const response = await fetch('@Url.Action("AnalyzeCrimeDescription", "Police", new { id = Model.Id })', {
+                        method: 'POST',
+                        headers: {
+                            'RequestVerificationToken': token
+                        }
+                    });
+
+                    const data = await response.json();
+                    if (!response.ok || !data.success) {
+                        showError(data.message || 'Unable to analyze this complaint description.');
+                        return;
+                    }
+
+                    errorAlert.classList.add('d-none');
+                    errorAlert.classList.remove('d-flex');
+                    resultBox.classList.remove('d-none');
+
+                    categoryEl.textContent = data.suggestedCategory || 'Other Incident';
+                    styleUrgencyBadge(data.urgencyLevel);
+                    explanationEl.textContent = data.explanation || '';
+
+                    renderList(observationsEl, data.preliminaryObservations, 'No specific observations extracted.');
+                    renderList(nextStepsEl, data.suggestedInvestigationFocus, 'Follow standard departmental review.');
+
+                    keywordsList.innerHTML = '';
+                    if (Array.isArray(data.importantKeywords) && data.importantKeywords.length > 0) {
+                        keywordsWrapper.classList.remove('d-none');
+                        data.importantKeywords.forEach(kw => {
+                            const span = document.createElement('span');
+                            span.className = 'badge px-2 py-1';
+                            span.style.cssText = 'background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15); color: #e2e8f0; font-weight: 500;';
+                            span.textContent = kw;
+                            keywordsList.appendChild(span);
+                        });
+                    } else {
+                        keywordsWrapper.classList.add('d-none');
+                    }
+
+                    advisoryTextEl.textContent = data.advisoryNotice || 'AI-assisted preliminary observations only.';
+                    sourceBadgeEl.textContent = data.source ? `Source: ${data.source}` : '';
+                } catch (err) {
+                    showError('A network error occurred while requesting AI analysis.');
+                } finally {
+                    analyzeBtn.disabled = false;
+                    analyzeBtn.innerHTML = originalHtml;
+                }
+            });
+        })();
+    </script>
+}

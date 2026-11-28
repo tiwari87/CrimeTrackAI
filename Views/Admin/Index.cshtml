@@ -1,0 +1,357 @@
+@model List<CrimeTrackAI.Models.CrimeReport>
+
+@{
+    ViewData["Title"] = "Admin Command Centre";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+
+        <!-- Page Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <div class="stat-badge mb-2" style="border-color: rgba(168, 85, 247, 0.4); background: rgba(168, 85, 247, 0.08); color: #a855f7;">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>System Administrator</span>
+                </div>
+                <h1 class="hero-title fs-2 mb-1">
+                    Admin <span class="text-white">Command Centre</span>
+                </h1>
+                <p class="text-secondary small mb-0">
+                    CrimeTrack AI — Platform-wide operational overview and management console.
+                </p>
+            </div>
+
+            <div class="d-flex gap-2 align-self-start">
+                <a asp-controller="Account" asp-action="RegisterPolice"
+                   class="btn px-3 py-2 fw-semibold"
+                   style="background: linear-gradient(135deg, rgba(168,85,247,0.2) 0%, rgba(126,34,206,0.3) 100%); border: 1px solid rgba(168,85,247,0.5); color: #c084fc; border-radius: 8px;">
+                    <i class="fa-solid fa-user-plus me-2"></i>Register Officer
+                </a>
+            </div>
+        </div>
+
+        @* ── Feedback Banners ──────────────────────────────────────────────── *@
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert d-flex align-items-center gap-3 mb-4 px-4 py-3"
+                 style="background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 12px;" role="alert">
+                <i class="fa-solid fa-circle-check fs-5" style="color: #22c55e;"></i>
+                <span class="text-white fw-medium">@TempData["SuccessMessage"]</span>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert d-flex align-items-center gap-3 mb-4 px-4 py-3"
+                 style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 12px;" role="alert">
+                <i class="fa-solid fa-triangle-exclamation fs-5" style="color: #ef4444;"></i>
+                <span class="text-white fw-medium">@TempData["ErrorMessage"]</span>
+            </div>
+        }
+
+        <!-- ── Metrics Cards ──────────────────────────────────────────────── -->
+        <div class="row g-3 mb-4">
+
+            <!-- Total Citizens -->
+            <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="glass-card p-3 h-100 text-center" style="border-color: rgba(59, 130, 246, 0.25);">
+                    <div class="d-flex flex-column align-items-center gap-1">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center mb-1"
+                             style="width: 42px; height: 42px; background: rgba(59, 130, 246, 0.12); border: 1px solid rgba(59, 130, 246, 0.3);">
+                            <i class="fa-solid fa-users fs-6" style="color: #3b82f6;"></i>
+                        </div>
+                        <span class="text-secondary" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Citizens</span>
+                        <span class="text-white fw-bold fs-4">@ViewBag.TotalCitizens</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Police Officers -->
+            <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="glass-card p-3 h-100 text-center" style="border-color: rgba(6, 182, 212, 0.25);">
+                    <div class="d-flex flex-column align-items-center gap-1">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center mb-1"
+                             style="width: 42px; height: 42px; background: rgba(6, 182, 212, 0.12); border: 1px solid rgba(6, 182, 212, 0.3);">
+                            <i class="fa-solid fa-shield-halved fs-6" style="color: #06b6d4;"></i>
+                        </div>
+                        <span class="text-secondary" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Officers</span>
+                        <span class="text-white fw-bold fs-4">@ViewBag.TotalPoliceOfficers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Active Officers -->
+            <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="glass-card p-3 h-100 text-center" style="border-color: rgba(34, 197, 94, 0.25);">
+                    <div class="d-flex flex-column align-items-center gap-1">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center mb-1"
+                             style="width: 42px; height: 42px; background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3);">
+                            <i class="fa-solid fa-user-check fs-6" style="color: #22c55e;"></i>
+                        </div>
+                        <span class="text-secondary" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Active Officers</span>
+                        <span class="text-white fw-bold fs-4">@ViewBag.ActivePoliceOfficers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Complaints -->
+            <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="glass-card p-3 h-100 text-center" style="border-color: rgba(245, 158, 11, 0.25);">
+                    <div class="d-flex flex-column align-items-center gap-1">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center mb-1"
+                             style="width: 42px; height: 42px; background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3);">
+                            <i class="fa-solid fa-file-lines fs-6" style="color: #f59e0b;"></i>
+                        </div>
+                        <span class="text-secondary" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Complaints</span>
+                        <span class="text-white fw-bold fs-4">@ViewBag.TotalComplaints</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Unassigned Complaints -->
+            <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="glass-card p-3 h-100 text-center" style="border-color: rgba(239, 68, 68, 0.25);">
+                    <div class="d-flex flex-column align-items-center gap-1">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center mb-1"
+                             style="width: 42px; height: 42px; background: rgba(239, 68, 68, 0.12); border: 1px solid rgba(239, 68, 68, 0.3);">
+                            <i class="fa-solid fa-triangle-exclamation fs-6" style="color: #ef4444;"></i>
+                        </div>
+                        <span class="text-secondary" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Unassigned</span>
+                        <span class="text-white fw-bold fs-4">@ViewBag.UnassignedComplaints</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Total Evidence -->
+            <div class="col-md-6 col-lg-4 col-xl-2">
+                <div class="glass-card p-3 h-100 text-center" style="border-color: rgba(168, 85, 247, 0.25);">
+                    <div class="d-flex flex-column align-items-center gap-1">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center mb-1"
+                             style="width: 42px; height: 42px; background: rgba(168, 85, 247, 0.12); border: 1px solid rgba(168, 85, 247, 0.3);">
+                            <i class="fa-solid fa-paperclip fs-6" style="color: #a855f7;"></i>
+                        </div>
+                        <span class="text-secondary" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Evidence Files</span>
+                        <span class="text-white fw-bold fs-4">@ViewBag.TotalEvidenceFiles</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row g-4">
+
+            <!-- ── Left Column: Recent Complaints ─────────────────────────── -->
+            <div class="col-lg-8">
+                <div class="glass-card p-4 p-md-5" style="border-color: rgba(168, 85, 247, 0.2);">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h4 class="fw-bold text-white mb-0">
+                            <i class="fa-solid fa-clock-rotate-left me-2" style="color: #a855f7;"></i>Recent Complaints
+                        </h4>
+                        <span class="badge px-3 py-2 rounded-pill small" style="background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc;">
+                            Latest 10
+                        </span>
+                    </div>
+
+                    @if (Model == null || !Model.Any())
+                    {
+                        <div class="text-center p-4 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(255, 255, 255, 0.1);">
+                            <i class="fa-solid fa-inbox text-secondary fs-3 mb-2"></i>
+                            <p class="text-secondary small mb-0">No complaints have been filed yet.</p>
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="table-responsive">
+                            <table class="table table-dark table-hover align-middle mb-0" style="background: transparent;">
+                                <thead>
+                                    <tr class="text-secondary small text-uppercase" style="background: rgba(255, 255, 255, 0.02); border-color: rgba(255, 255, 255, 0.08);">
+                                        <th scope="col" class="py-3 px-3">Complaint ID</th>
+                                        <th scope="col" class="py-3 px-3">Crime Type</th>
+                                        <th scope="col" class="py-3 px-3">Citizen</th>
+                                        <th scope="col" class="py-3 px-3">Status</th>
+                                        <th scope="col" class="py-3 px-3">Filed On</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var item in Model)
+                                    {
+                                        <tr style="border-color: rgba(255, 255, 255, 0.05) !important;">
+                                            <!-- Complaint ID -->
+                                            <td class="py-3 px-3">
+                                                <span class="text-white fw-semibold">
+                                                    CR-@item.Id.ToString("D5")
+                                                </span>
+                                            </td>
+
+                                            <!-- Crime Type -->
+                                            <td class="py-3 px-3">
+                                                <span class="badge px-2 py-1 small" style="background: rgba(168, 85, 247, 0.1); border: 1px solid rgba(168, 85, 247, 0.3); color: #c084fc;">
+                                                    @item.CrimeType
+                                                </span>
+                                            </td>
+
+                                            <!-- Citizen Name -->
+                                            <td class="py-3 px-3">
+                                                <span class="text-white small">
+                                                    <i class="fa-solid fa-user text-secondary me-1"></i>@(item.Citizen?.FullName ?? "N/A")
+                                                </span>
+                                            </td>
+
+                                            <!-- Status Badge -->
+                                            <td class="py-3 px-3">
+                                                @switch (item.Status)
+                                                {
+                                                    case "Complaint Received":
+                                                    case "Assigned to Officer":
+                                                        <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 rounded-pill small">
+                                                            <i class="fa-solid fa-file-circle-check me-1"></i>@item.Status
+                                                        </span>
+                                                        break;
+
+                                                    case "Under Review":
+                                                        <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1 rounded-pill small">
+                                                            <i class="fa-solid fa-clock-rotate-left me-1"></i>Under Review
+                                                        </span>
+                                                        break;
+
+                                                    case "Investigation in Progress":
+                                                    case "Under Investigation":
+                                                        <span class="badge px-2 py-1 rounded-pill small" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.4); color: #06b6d4;">
+                                                            <i class="fa-solid fa-magnifying-glass me-1"></i>In Progress
+                                                        </span>
+                                                        break;
+
+                                                    case "Case Closed":
+                                                    case "Resolved":
+                                                        <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill small">
+                                                            <i class="fa-solid fa-circle-check me-1"></i>Case Closed
+                                                        </span>
+                                                        break;
+
+                                                    default:
+                                                        <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1 rounded-pill small">
+                                                            <i class="fa-solid fa-circle-info me-1"></i>@item.Status
+                                                        </span>
+                                                        break;
+                                                }
+                                            </td>
+
+                                            <!-- Filed Date -->
+                                            <td class="py-3 px-3">
+                                                <span class="text-secondary small">
+                                                    @item.CreatedAt.ToString("dd MMM yyyy")
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- ── Right Column: Quick Actions & System Info ──────────────── -->
+            <div class="col-lg-4">
+
+                <!-- Quick Actions Card -->
+                <div class="glass-card p-4 mb-4" style="border-color: rgba(168, 85, 247, 0.2);">
+                    <h5 class="fw-bold text-white mb-3">
+                        <i class="fa-solid fa-bolt me-2" style="color: #a855f7;"></i>Quick Actions
+                    </h5>
+
+                    <div class="d-flex flex-column gap-2">
+                        <!-- Register Police Officer (working link) -->
+                        <a asp-controller="Account" asp-action="RegisterPolice"
+                           class="btn text-start px-3 py-2 d-flex align-items-center gap-2"
+                           style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.25); color: #c084fc; border-radius: 8px;">
+                            <i class="fa-solid fa-user-plus"></i>
+                            <span class="fw-medium small">Register Police Officer</span>
+                        </a>
+
+                        <!-- Police Management (working link) -->
+                        <a asp-controller="Admin" asp-action="PoliceManagement"
+                           class="btn text-start px-3 py-2 d-flex align-items-center gap-2"
+                           style="background: rgba(168, 85, 247, 0.08); border: 1px solid rgba(168, 85, 247, 0.25); color: #c084fc; border-radius: 8px;">
+                            <i class="fa-solid fa-id-card-clip"></i>
+                            <span class="fw-medium small">Police Management</span>
+                        </a>
+
+                        <!-- Complaint Management (working link) -->
+                        <a asp-controller="Admin" asp-action="Complaints"
+                           class="btn text-start px-3 py-2 d-flex align-items-center gap-2"
+                           style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); color: #fbbf24; border-radius: 8px;">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <span class="fw-medium small">Complaint Management</span>
+                        </a>
+
+                        <!-- Cyber Fraud Management (working link) -->
+                        <a asp-controller="Admin" asp-action="CyberFraudReports"
+                           class="btn text-start px-3 py-2 d-flex align-items-center gap-2"
+                           style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); color: #fca5a5; border-radius: 8px;">
+                            <i class="fa-solid fa-laptop-code"></i>
+                            <span class="fw-medium small">Cyber Fraud Management</span>
+                        </a>
+
+                        <!-- NCRB Crime Analytics (working link) -->
+                        <a asp-controller="Admin" asp-action="NcrbAnalytics"
+                           class="btn text-start px-3 py-2 d-flex align-items-center gap-2"
+                           style="background: rgba(6, 182, 212, 0.08); border: 1px solid rgba(6, 182, 212, 0.25); color: #22d3ee; border-radius: 8px;">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span class="fw-medium small">NCRB Crime Analytics</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- System Overview Card -->
+                <div class="glass-card p-4" style="border-color: rgba(168, 85, 247, 0.2);">
+                    <h5 class="fw-bold text-white mb-3">
+                        <i class="fa-solid fa-server me-2" style="color: #a855f7;"></i>System Overview
+                    </h5>
+
+                    <div class="d-flex flex-column gap-2 small">
+                        <div class="d-flex justify-content-between py-1 border-bottom" style="border-color: rgba(255, 255, 255, 0.05) !important;">
+                            <span class="text-secondary">Platform</span>
+                            <span class="text-white">CrimeTrack AI</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-1 border-bottom" style="border-color: rgba(255, 255, 255, 0.05) !important;">
+                            <span class="text-secondary">Framework</span>
+                            <span class="text-white">.NET 8 — ASP.NET Core MVC</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-1 border-bottom" style="border-color: rgba(255, 255, 255, 0.05) !important;">
+                            <span class="text-secondary">Authentication</span>
+                            <span class="text-white">ASP.NET Core Identity</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-1 border-bottom" style="border-color: rgba(255, 255, 255, 0.05) !important;">
+                            <span class="text-secondary">System Roles</span>
+                            <span class="text-white">Admin · Police · Citizen</span>
+                        </div>
+                        <div class="d-flex justify-content-between py-1">
+                            <span class="text-secondary">Assignment Coverage</span>
+                            @if (ViewBag.TotalComplaints > 0)
+                            {
+                                var assignedPercent = Math.Round(((double)(ViewBag.TotalComplaints - ViewBag.UnassignedComplaints) / ViewBag.TotalComplaints) * 100);
+                                <span class="text-white fw-semibold">@assignedPercent%</span>
+                            }
+                            else
+                            {
+                                <span class="text-secondary">N/A</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Academic Disclaimer Footnote -->
+        <div class="glass-card mt-4 border-warning text-center" style="background: rgba(255, 193, 7, 0.02);">
+            <p class="text-warning small mb-0" style="font-size: 0.8rem;">
+                <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                <strong>Administrator Console Notice:</strong> CrimeTrack AI is an academic project prototype developed for educational purposes. All system metrics, user records, and complaint data represent simulated records.
+            </p>
+        </div>
+
+    </div>
+</section>

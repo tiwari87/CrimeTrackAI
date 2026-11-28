@@ -1,0 +1,158 @@
+@model List<CrimeTrackAI.Models.CyberFraudReport>
+
+@{
+    ViewData["Title"] = "My Cyber Fraud Reports";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+
+        <!-- Page Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <div class="stat-badge mb-2" style="border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.08); color: #f59e0b;">
+                    <i class="fa-solid fa-laptop-code"></i>
+                    <span>Cyber Fraud Reports</span>
+                </div>
+                <h1 class="hero-title fs-2 mb-1">
+                    My Cyber <span class="text-white">Fraud Reports</span>
+                </h1>
+                <p class="text-secondary small mb-0">
+                    View all cyber fraud incidents you have reported through CrimeTrack AI.
+                </p>
+            </div>
+
+            <div class="d-flex gap-2 align-self-start">
+                <a asp-controller="Citizen" asp-action="ReportCyberFraud"
+                   class="btn px-3 py-2 fw-semibold"
+                   style="background: linear-gradient(135deg, rgba(245,158,11,0.25) 0%, rgba(217,119,6,0.35) 100%); border: 1px solid rgba(245,158,11,0.5); color: #fbbf24; border-radius: 8px;">
+                    <i class="fa-solid fa-plus me-2"></i>Report New Fraud
+                </a>
+                <a asp-controller="Citizen" asp-action="Dashboard"
+                   class="btn px-3 py-2 fw-semibold"
+                   style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.6); border-radius: 8px;">
+                    <i class="fa-solid fa-arrow-left me-2"></i>Dashboard
+                </a>
+            </div>
+        </div>
+
+        @* ── Feedback Banners ──────────────────────────────────────────────── *@
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert d-flex align-items-center gap-3 mb-4 px-4 py-3"
+                 style="background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.35); border-radius: 12px;" role="alert">
+                <i class="fa-solid fa-circle-check fs-5" style="color: #22c55e;"></i>
+                <span class="text-white fw-medium">@TempData["SuccessMessage"]</span>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert d-flex align-items-center gap-3 mb-4 px-4 py-3"
+                 style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 12px;" role="alert">
+                <i class="fa-solid fa-triangle-exclamation fs-5" style="color: #ef4444;"></i>
+                <span class="text-white fw-medium">@TempData["ErrorMessage"]</span>
+            </div>
+        }
+
+        <!-- Reports Table -->
+        <div class="glass-card p-4 p-md-5" style="border-color: rgba(245, 158, 11, 0.2);">
+
+            @if (Model == null || !Model.Any())
+            {
+                <div class="text-center p-5 rounded" style="background: rgba(255, 255, 255, 0.02); border: 1px dashed rgba(255, 255, 255, 0.1);">
+                    <i class="fa-solid fa-shield-halved text-secondary fs-1 mb-3"></i>
+                    <h6 class="text-white fw-semibold mb-1">No Cyber Fraud Reports</h6>
+                    <p class="text-secondary small mb-3">You have not submitted any cyber fraud reports yet.</p>
+                    <a asp-action="ReportCyberFraud"
+                       class="btn btn-sm px-3 py-2 fw-medium"
+                       style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); color: #fbbf24; border-radius: 6px;">
+                        <i class="fa-solid fa-plus me-1"></i>Report Cyber Fraud
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0" style="background: transparent;">
+                        <thead>
+                            <tr class="text-secondary small text-uppercase" style="background: rgba(255, 255, 255, 0.02); border-color: rgba(255, 255, 255, 0.08);">
+                                <th scope="col" class="py-3 px-3">Complaint No.</th>
+                                <th scope="col" class="py-3 px-3">Fraud Type</th>
+                                <th scope="col" class="py-3 px-3">Amount Lost</th>
+                                <th scope="col" class="py-3 px-3">Reported On</th>
+                                <th scope="col" class="py-3 px-3">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var report in Model)
+                            {
+                                <tr style="border-color: rgba(255, 255, 255, 0.05) !important;">
+                                    <td class="py-3 px-3">
+                                        <span class="text-white fw-semibold">@report.ComplaintNumber</span>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <span class="badge px-2 py-1 small"
+                                              style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); color: #fbbf24;">
+                                            @report.FraudType
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <span class="text-white">₹@report.AmountLost.ToString("N2")</span>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <span class="text-secondary small">@report.ReportedAt.ToString("dd MMM yyyy")</span>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        @switch (report.Status)
+                                        {
+                                            case "Reported":
+                                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 rounded-pill small">
+                                                    <i class="fa-solid fa-file-circle-check me-1"></i>Reported
+                                                </span>
+                                                break;
+                                            case "Under Review":
+                                                <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-2 py-1 rounded-pill small">
+                                                    <i class="fa-solid fa-clock-rotate-left me-1"></i>Under Review
+                                                </span>
+                                                break;
+                                            case "Investigation in Progress":
+                                                <span class="badge px-2 py-1 rounded-pill small"
+                                                      style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.4); color: #06b6d4;">
+                                                    <i class="fa-solid fa-magnifying-glass me-1"></i>In Progress
+                                                </span>
+                                                break;
+                                            case "Resolved":
+                                                <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill small">
+                                                    <i class="fa-solid fa-circle-check me-1"></i>Resolved
+                                                </span>
+                                                break;
+                                            case "Closed":
+                                                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1 rounded-pill small">
+                                                    <i class="fa-solid fa-lock me-1"></i>Closed
+                                                </span>
+                                                break;
+                                            default:
+                                                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-2 py-1 rounded-pill small">
+                                                    <i class="fa-solid fa-circle-info me-1"></i>@report.Status
+                                                </span>
+                                                break;
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="glass-card mt-4 border-warning text-center" style="background: rgba(255, 193, 7, 0.02);">
+            <p class="text-warning small mb-0" style="font-size: 0.8rem;">
+                <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                <strong>Academic Project Disclaimer:</strong> CrimeTrack AI is an academic prototype for educational purposes only. All report records represent simulated data.
+            </p>
+        </div>
+
+    </div>
+</section>

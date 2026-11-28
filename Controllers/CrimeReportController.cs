@@ -19,17 +19,20 @@ public class CrimeReportController : Controller
     private readonly ApplicationDbContext _context;
     private readonly UserManager<IdentityUser> _userManager;
     private readonly IEvidenceService _evidenceService;
+    private readonly IAiAnalysisService _aiAnalysisService;
     private readonly ILogger<CrimeReportController> _logger;
 
     public CrimeReportController(
         ApplicationDbContext context,
         UserManager<IdentityUser> userManager,
         IEvidenceService evidenceService,
+        IAiAnalysisService aiAnalysisService,
         ILogger<CrimeReportController> logger)
     {
         _context = context;
         _userManager = userManager;
         _evidenceService = evidenceService;
+        _aiAnalysisService = aiAnalysisService;
         _logger = logger;
     }
 
@@ -48,7 +51,15 @@ public class CrimeReportController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(CrimeReportViewModel model)
     {
-        // 1. Pre-validate evidence file if an attachment is provided
+        // 1. Validate CrimeType against canonical category allowlist
+        if (!string.IsNullOrWhiteSpace(model.CrimeType) &&
+            !IAiAnalysisService.CanonicalCrimeCategories.Any(c =>
+                string.Equals(c, model.CrimeType.Trim(), StringComparison.Ordinal)))
+        {
+            ModelState.AddModelError(nameof(model.CrimeType), "Please select a valid crime category from the list.");
+        }
+
+        // 2. Pre-validate evidence file if an attachment is provided
         if (model.Evidence != null && model.Evidence.Length > 0)
         {
             var (isValid, errorMessage) = await _evidenceService.ValidateEvidenceAsync(model.Evidence);
@@ -307,5 +318,66 @@ public class CrimeReportController : Controller
         }
 
         return sanitized;
+    }
+
+    /// <summary>
+    /// Analyzes the entered crime description and returns an advisory category
+    /// suggestion as JSON. Protected by Citizen role and anti-forgery validation.
+    /// </summary>
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> PredictCategory([FromBody] CategoryPredictionInput? input)
+    {
+        var description = input?.Description?.Trim();
+
+        if (string.IsNullOrWhiteSpace(description))
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Please enter an incident description before requesting an AI category suggestion."
+            });
+        }
+
+        if (description.Length > 2000)
+        {
+            return BadRequest(new
+            {
+                success = false,
+                message = "Incident description cannot exceed 2000 characters."
+            });
+        }
+
+        try
+        {
+            var result = await _aiAnalysisService.PredictCrimeCategoryAsync(description, HttpContext.RequestAborted);
+
+            return Json(new
+            {
+                success = true,
+                suggestedCategory = result.SuggestedCategory,
+                confidenceLevel = result.ConfidenceLevel,
+                confidenceScore = result.ConfidenceScore,
+                explanation = result.Explanation,
+                matchedKeywords = result.ImportantKeywords,
+                source = result.Source,
+                isAdvisoryOnly = result.IsAdvisoryOnly,
+                advisoryNotice = result.AdvisoryNotice
+            });
+        }
+        catch (Exception ex)
+        {
+            _logger.LogWarning(ex, "Error occurred while predicting crime category for citizen request.");
+            return StatusCode(500, new
+            {
+                success = false,
+                message = "Unable to generate an AI category suggestion right now. Please select a category manually."
+            });
+        }
+    }
+
+    public sealed class CategoryPredictionInput
+    {
+        public string? Description { get; set; }
     }
 }

@@ -1,5 +1,4 @@
-﻿
-using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 using CrimeTrackAI.Models;
 
@@ -46,5 +45,12 @@ public class ApplicationDbContext : IdentityDbContext
         modelBuilder.Entity<PoliceOfficer>()
             .HasIndex(p => p.UserId)
             .IsUnique();
+
+        // Assignment relationship: Each complaint is assigned to at most one Police Officer
+        modelBuilder.Entity<CrimeReport>()
+            .HasOne(c => c.AssignedPoliceOfficer)
+            .WithMany()
+            .HasForeignKey(c => c.AssignedPoliceOfficerId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

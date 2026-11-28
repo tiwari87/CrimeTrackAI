@@ -1,0 +1,151 @@
+@model List<CrimeTrackAI.Models.PoliceOfficer>
+
+@{
+    ViewData["Title"] = "Police Management";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+
+        <!-- Page Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <a asp-controller="Admin" asp-action="Index"
+                       class="btn btn-outline-light btn-sm px-3 py-1"
+                       style="border-color: var(--border-color); background: rgba(255,255,255,0.03); font-size: 0.8rem;">
+                        <i class="fa-solid fa-arrow-left me-1"></i>Dashboard
+                    </a>
+                </div>
+                <h1 class="hero-title fs-2 mb-1">
+                    Police <span class="text-white">Management</span>
+                </h1>
+                <p class="text-secondary small mb-0">
+                    View, manage, and control the status of all registered Police Officers.
+                </p>
+            </div>
+
+            <div class="d-flex gap-2 align-self-start">
+                <span class="badge px-3 py-2 rounded-pill" style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: #22c55e;">
+                    <i class="fa-solid fa-circle-check me-1"></i>Active: @ViewBag.ActiveCount
+                </span>
+                <span class="badge px-3 py-2 rounded-pill" style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: #ef4444;">
+                    <i class="fa-solid fa-circle-xmark me-1"></i>Inactive: @ViewBag.InactiveCount
+                </span>
+                <a asp-controller="Account" asp-action="RegisterPolice"
+                   class="btn px-3 py-2 fw-semibold"
+                   style="background: linear-gradient(135deg, rgba(168,85,247,0.2) 0%, rgba(126,34,206,0.3) 100%); border: 1px solid rgba(168,85,247,0.5); color: #c084fc; border-radius: 8px;">
+                    <i class="fa-solid fa-user-plus me-1"></i>Register
+                </a>
+            </div>
+        </div>
+
+        @* ── Feedback Banners *@
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert d-flex align-items-center gap-3 mb-4 px-4 py-3"
+                 style="background: rgba(34,197,94,0.08); border: 1px solid rgba(34,197,94,0.35); border-radius: 12px;" role="alert">
+                <i class="fa-solid fa-circle-check fs-5" style="color: #22c55e;"></i>
+                <span class="text-white fw-medium">@TempData["SuccessMessage"]</span>
+            </div>
+        }
+
+        <!-- Officers Table -->
+        <div class="glass-card p-4 p-md-5" style="border-color: rgba(168,85,247,0.2);">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h4 class="fw-bold text-white mb-0">
+                    <i class="fa-solid fa-id-card-clip me-2" style="color: #a855f7;"></i>Registered Officers
+                </h4>
+                <span class="badge px-3 py-2 rounded-pill small" style="background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); color: #c084fc;">
+                    @Model.Count Officer(s)
+                </span>
+            </div>
+
+            @if (!Model.Any())
+            {
+                <div class="text-center p-4 rounded" style="background: rgba(255,255,255,0.02); border: 1px dashed rgba(255,255,255,0.1);">
+                    <i class="fa-solid fa-user-slash text-secondary fs-3 mb-2"></i>
+                    <p class="text-secondary small mb-0">No police officers have been registered yet.</p>
+                </div>
+            }
+            else
+            {
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0" style="background: transparent;">
+                        <thead>
+                            <tr class="text-secondary small text-uppercase" style="background: rgba(255,255,255,0.02); border-color: rgba(255,255,255,0.08);">
+                                <th scope="col" class="py-3 px-3">Officer Name</th>
+                                <th scope="col" class="py-3 px-3">Badge</th>
+                                <th scope="col" class="py-3 px-3">Rank</th>
+                                <th scope="col" class="py-3 px-3">Station</th>
+                                <th scope="col" class="py-3 px-3">Email</th>
+                                <th scope="col" class="py-3 px-3">Phone</th>
+                                <th scope="col" class="py-3 px-3">Status</th>
+                                <th scope="col" class="py-3 px-3 text-end">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var officer in Model)
+                            {
+                                <tr style="border-color: rgba(255,255,255,0.05) !important;">
+                                    <td class="py-3 px-3">
+                                        <span class="text-white fw-semibold">
+                                            <i class="fa-solid fa-user-shield text-secondary me-1"></i>@officer.FullName
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <span class="badge px-2 py-1 small" style="background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.3); color: #c084fc;">
+                                            @officer.BadgeNumber
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <span class="text-white small">@officer.Rank</span>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <span class="text-secondary small">@officer.PoliceStation</span>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <span class="text-secondary small">@officer.Email</span>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <span class="text-secondary small">@officer.PhoneNumber</span>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        @if (officer.IsActive)
+                                        {
+                                            <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill small">
+                                                <i class="fa-solid fa-circle-check me-1"></i>Active
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger-subtle text-danger border border-danger-subtle px-2 py-1 rounded-pill small">
+                                                <i class="fa-solid fa-circle-xmark me-1"></i>Inactive
+                                            </span>
+                                        }
+                                    </td>
+                                    <td class="py-3 px-3 text-end">
+                                        <a asp-controller="Admin" asp-action="OfficerDetails" asp-route-id="@officer.Id"
+                                           class="btn btn-sm px-3 py-1"
+                                           style="background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.4); color: #c084fc; border-radius: 6px; font-size: 0.75rem;">
+                                            <i class="fa-solid fa-eye me-1"></i>Details
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </div>
+
+        <!-- Academic Disclaimer -->
+        <div class="glass-card mt-4 border-warning text-center" style="background: rgba(255,193,7,0.02);">
+            <p class="text-warning small mb-0" style="font-size: 0.8rem;">
+                <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                <strong>Administrator Console Notice:</strong> CrimeTrack AI is an academic project prototype. All officer records represent simulated data.
+            </p>
+        </div>
+
+    </div>
+</section>

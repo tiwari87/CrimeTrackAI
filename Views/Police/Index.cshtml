@@ -1,0 +1,266 @@
+﻿@model List<CrimeTrackAI.Models.CrimeReport>
+
+@{
+    ViewData["Title"] = "Police Investigation Dashboard";
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+
+        <!-- Officer Header Banner -->
+        <div class="glass-card mb-4 p-4 p-lg-5" style="border-color: rgba(6, 182, 212, 0.25); background: linear-gradient(135deg, rgba(15, 23, 42, 0.9) 0%, rgba(14, 116, 144, 0.12) 100%);">
+            <div class="row align-items-center">
+                <div class="col-lg-8">
+                    <div class="stat-badge mb-2" style="border-color: rgba(6, 182, 212, 0.4); background: rgba(6, 182, 212, 0.08); color: var(--accent-cyan);">
+                        <i class="fa-solid fa-building-shield"></i>
+                        <span>Law Enforcement Operations</span>
+                    </div>
+                    <h1 class="hero-title fs-2 mb-2">
+                        Officer <span class="text-white">@(ViewBag.OfficerName ?? "Officer")</span>
+                    </h1>
+                    <p class="text-secondary mb-3 small">
+                        Departmental Investigation Console — Real-time telemetry, evidence records, and complaint docket management.
+                    </p>
+
+                    <!-- Officer Credentials Pills -->
+                    <div class="d-flex flex-wrap gap-2 align-items-center">
+                        <span class="badge px-3 py-2 rounded-pill" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.35); color: var(--accent-cyan);">
+                            <i class="fa-solid fa-id-badge me-1"></i> Badge: <strong>@(ViewBag.BadgeNumber ?? "N/A")</strong>
+                        </span>
+                        <span class="badge px-3 py-2 rounded-pill" style="background: rgba(30, 58, 138, 0.4); border: 1px solid rgba(59, 130, 246, 0.35); color: #93c5fd;">
+                            <i class="fa-solid fa-medal me-1"></i> Rank: <strong>@(ViewBag.Rank ?? "N/A")</strong>
+                        </span>
+                        <span class="badge px-3 py-2 rounded-pill" style="background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.15); color: #e2e8f0;">
+                            <i class="fa-solid fa-building-shield me-1"></i> Station: <strong>@(ViewBag.PoliceStation ?? "N/A")</strong>
+                        </span>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 text-lg-end mt-4 mt-lg-0">
+                    <div class="d-inline-flex flex-column align-items-lg-end gap-2">
+                        <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill small">
+                            <i class="fa-solid fa-circle-check me-1"></i> Active Investigation Terminal
+                        </span>
+                        <small class="text-secondary" style="font-size: 0.75rem;">
+                            <i class="fa-solid fa-lock text-info me-1"></i> Encrypted Law Enforcement Network
+                        </small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics Cards Grid (4 KPI Cards) -->
+        <div class="row g-4 mb-4">
+            <!-- 1. Total Assigned Complaints -->
+            <div class="col-xl-3 col-md-6">
+                <div class="glass-card h-100 p-4" style="border-color: rgba(59, 130, 246, 0.25);">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-secondary small fw-semibold text-uppercase" style="letter-spacing: 0.5px;">Total Assigned</span>
+                        <div class="card-icon mb-0" style="width: 42px; height: 42px; font-size: 1.1rem; background: rgba(59, 130, 246, 0.15); border-color: rgba(59, 130, 246, 0.3);">
+                            <i class="fa-solid fa-folder-open text-primary"></i>
+                        </div>
+                    </div>
+                    <h2 class="fw-bold mb-1 text-white">@(ViewBag.TotalAssigned ?? 0)</h2>
+                    <small class="text-muted d-block" style="font-size: 0.75rem;">Total cases allocated to your docket</small>
+                </div>
+            </div>
+
+            <!-- 2. Pending Review Complaints -->
+            <div class="col-xl-3 col-md-6">
+                <div class="glass-card h-100 p-4" style="border-color: rgba(245, 158, 11, 0.25);">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-secondary small fw-semibold text-uppercase" style="letter-spacing: 0.5px;">Pending Action</span>
+                        <div class="card-icon mb-0" style="width: 42px; height: 42px; font-size: 1.1rem; background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.3);">
+                            <i class="fa-solid fa-clock-rotate-left text-warning"></i>
+                        </div>
+                    </div>
+                    <h2 class="fw-bold mb-1 text-white">@(ViewBag.PendingComplaints ?? 0)</h2>
+                    <small class="text-muted d-block" style="font-size: 0.75rem;">Awaiting preliminary case review</small>
+                </div>
+            </div>
+
+            <!-- 3. Under Investigation Complaints -->
+            <div class="col-xl-3 col-md-6">
+                <div class="glass-card h-100 p-4" style="border-color: rgba(6, 182, 212, 0.25);">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-secondary small fw-semibold text-uppercase" style="letter-spacing: 0.5px;">Under Investigation</span>
+                        <div class="card-icon mb-0" style="width: 42px; height: 42px; font-size: 1.1rem; background: rgba(6, 182, 212, 0.15); border-color: rgba(6, 182, 212, 0.3);">
+                            <i class="fa-solid fa-magnifying-glass-chart" style="color: var(--accent-cyan);"></i>
+                        </div>
+                    </div>
+                    <h2 class="fw-bold mb-1 text-white">@(ViewBag.UnderInvestigationComplaints ?? 0)</h2>
+                    <small class="text-muted d-block" style="font-size: 0.75rem;">Active field and forensic proceedings</small>
+                </div>
+            </div>
+
+            <!-- 4. Resolved Complaints -->
+            <div class="col-xl-3 col-md-6">
+                <div class="glass-card h-100 p-4" style="border-color: rgba(16, 185, 129, 0.25);">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <span class="text-secondary small fw-semibold text-uppercase" style="letter-spacing: 0.5px;">Resolved Cases</span>
+                        <div class="card-icon mb-0" style="width: 42px; height: 42px; font-size: 1.1rem; background: rgba(16, 185, 129, 0.15); border-color: rgba(16, 185, 129, 0.3);">
+                            <i class="fa-solid fa-circle-check" style="color: var(--accent-emerald);"></i>
+                        </div>
+                    </div>
+                    <h2 class="fw-bold mb-1 text-white">@(ViewBag.ResolvedComplaints ?? 0)</h2>
+                    <small class="text-muted d-block" style="font-size: 0.75rem;">Concluded and closed investigations</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assigned Complaints Docket Table Card -->
+        @if (Model == null || !Model.Any())
+        {
+            <!-- Empty State UI -->
+            <div class="glass-card text-center p-5 my-4" style="border-color: rgba(6, 182, 212, 0.2);">
+                <div class="card-icon mx-auto mb-3" style="width: 65px; height: 65px; font-size: 1.8rem; background: rgba(6, 182, 212, 0.1); border-color: rgba(6, 182, 212, 0.3);">
+                    <i class="fa-solid fa-folder-closed" style="color: var(--accent-cyan);"></i>
+                </div>
+                <h4 class="fw-bold text-white mb-2">No Complaints Assigned</h4>
+                <p class="text-secondary small max-w-md mx-auto mb-3">
+                    Your investigation docket is currently clear. When station administrators or automated dispatch assign citizen incident reports to your profile, they will appear here with full dossier telemetry.
+                </p>
+                <span class="badge bg-secondary-subtle text-light border border-secondary px-3 py-2 rounded-pill small">
+                    <i class="fa-solid fa-shield-heart me-1 text-info"></i> All Assigned Records Clear
+                </span>
+            </div>
+        }
+        else
+        {
+            <!-- Assigned Complaints Table Card -->
+            <div class="glass-card p-0 overflow-hidden mb-4" style="border-color: rgba(6, 182, 212, 0.2);">
+                <div class="p-4 border-bottom d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2" style="border-color: rgba(255, 255, 255, 0.08) !important; background: rgba(6, 182, 212, 0.03);">
+                    <div>
+                        <h4 class="fw-bold text-white mb-0">
+                            <i class="fa-solid fa-list-check me-2" style="color: var(--accent-cyan);"></i>Assigned Case Docket
+                        </h4>
+                        <small class="text-secondary">Official complaints currently routed to your station ID</small>
+                    </div>
+                    <span class="badge px-3 py-2 rounded-pill align-self-start align-self-sm-auto" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.35); color: var(--accent-cyan);">
+                        <i class="fa-solid fa-file-shield me-1"></i> Showing @Model.Count Assigned Case(s)
+                    </span>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-dark table-hover align-middle mb-0" style="background: transparent;">
+                        <thead>
+                            <tr class="text-secondary small text-uppercase" style="background: rgba(255, 255, 255, 0.02); border-color: rgba(255, 255, 255, 0.08);">
+                                <th scope="col" class="py-3 px-4">Complaint ID</th>
+                                <th scope="col" class="py-3 px-3">Crime Category</th>
+                                <th scope="col" class="py-3 px-3">Complainant</th>
+                                <th scope="col" class="py-3 px-3">Location</th>
+                                <th scope="col" class="py-3 px-3">Incident Date</th>
+                                <th scope="col" class="py-3 px-3">Investigation Status</th>
+                                <th scope="col" class="py-3 px-3">Logged At</th>
+                                <th scope="col" class="py-3 px-4 text-end">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr style="border-color: rgba(255, 255, 255, 0.05) !important;">
+                                    <!-- 1. Complaint ID -->
+                                    <td class="py-3 px-4">
+                                        <span class="fw-bold text-white">#CR-@item.Id.ToString("D5")</span>
+                                    </td>
+
+                                    <!-- 2. Crime Type -->
+                                    <td class="py-3 px-3">
+                                        <span class="text-light fw-medium">@item.CrimeType</span>
+                                    </td>
+
+                                    <!-- 3. Citizen Name -->
+                                    <td class="py-3 px-3">
+                                        <span class="text-white">
+                                            <i class="fa-solid fa-user text-primary me-1"></i>@(item.Citizen?.FullName ?? "Unknown Citizen")
+                                        </span>
+                                    </td>
+
+                                    <!-- 4. Incident Location -->
+                                    <td class="py-3 px-3">
+                                        <span class="text-secondary small">
+                                            <i class="fa-solid fa-location-dot text-danger me-1"></i>@item.IncidentLocation
+                                        </span>
+                                    </td>
+
+                                    <!-- 5. Incident Date -->
+                                    <td class="py-3 px-3">
+                                        <span class="text-secondary small">
+                                            @item.IncidentDate.ToString("dd MMM yyyy")
+                                        </span>
+                                    </td>
+
+                                    <!-- 6. Status Badges -->
+                                    <td class="py-3 px-3">
+                                        @switch (item.Status)
+                                        {
+                                            case "Complaint Received":
+                                            case "Assigned to Officer":
+                                                <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-3 py-2 rounded-pill small">
+                                                    <i class="fa-solid fa-file-circle-check me-1"></i> @item.Status
+                                                </span>
+                                                break;
+
+                                            case "Under Review":
+                                                <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-3 py-2 rounded-pill small">
+                                                    <i class="fa-solid fa-clock-rotate-left me-1"></i> Under Review
+                                                </span>
+                                                break;
+
+                                            case "Investigation in Progress":
+                                            case "Under Investigation":
+                                                <span class="badge px-3 py-2 rounded-pill small" style="background: rgba(6, 182, 212, 0.15); border: 1px solid rgba(6, 182, 212, 0.4); color: var(--accent-cyan);">
+                                                    <i class="fa-solid fa-magnifying-glass me-1"></i> In Progress
+                                                </span>
+                                                break;
+
+                                            case "Case Closed":
+                                            case "Resolved":
+                                                <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill small">
+                                                    <i class="fa-solid fa-circle-check me-1"></i> Case Closed
+                                                </span>
+                                                break;
+
+                                            default:
+                                                <span class="badge bg-secondary-subtle text-secondary border border-secondary-subtle px-3 py-2 rounded-pill small">
+                                                    <i class="fa-solid fa-circle-info me-1"></i> @item.Status
+                                                </span>
+                                                break;
+                                        }
+                                    </td>
+
+                                    <!-- 7. Created Date -->
+                                    <td class="py-3 px-3">
+                                        <span class="text-secondary small">
+                                            @item.CreatedAt.ToString("dd MMM yyyy, hh:mm tt")
+                                        </span>
+                                    </td>
+
+                                    <!-- 8. Actions Column -->
+                                    <td class="py-3 px-4 text-end">
+                                        <a asp-controller="Police"
+                                           asp-action="Details"
+                                           asp-route-id="@item.Id"
+                                           class="btn btn-outline-info btn-sm px-3 py-1 fw-semibold"
+                                           style="border-color: rgba(6, 182, 212, 0.4); color: var(--accent-cyan);">
+                                            <i class="fa-solid fa-eye me-1"></i> View Details
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        }
+
+        <!-- Academic Disclaimer Footnote -->
+        <div class="glass-card mt-4 border-warning text-center" style="background: rgba(255, 193, 7, 0.02);">
+            <p class="text-warning small mb-0" style="font-size: 0.8rem;">
+                <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                <strong>Law Enforcement Terminal Note:</strong> CrimeTrack AI is an academic project prototype developed for educational purposes. All case files and police telemetry represent simulated records.
+            </p>
+        </div>
+
+    </div>
+</section>

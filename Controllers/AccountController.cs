@@ -107,7 +107,7 @@ public class AccountController : Controller
             {
                 FullName = model.FullName.Trim(),
                 Email = normalizedEmail,
-                PhoneNumber = model.PhoneNumber?.Trim() ?? string.Empty,
+                PhoneNumber = model.PhoneNumber.Trim(),
                 Address = model.Address.Trim(),
                 DateOfBirth = model.DateOfBirth,
                 Gender = model.Gender,
@@ -233,7 +233,7 @@ public class AccountController : Controller
                 Rank = model.Rank.Trim(),
                 PoliceStation = model.PoliceStation.Trim(),
                 Email = normalizedEmail,
-                PhoneNumber = model.PhoneNumber?.Trim() ?? string.Empty,
+                PhoneNumber = model.PhoneNumber.Trim(),
                 IsActive = true,
                 CreatedAt = DateTime.UtcNow
             };
@@ -341,6 +341,15 @@ public class AccountController : Controller
     [HttpGet]
     public IActionResult PoliceLogin(string? returnUrl = null)
     {
+        if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Police"))
+        {
+            if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+            {
+                return Redirect(returnUrl);
+            }
+            return RedirectToAction("Index", "Police");
+        }
+
         ViewData["ReturnUrl"] = returnUrl;
         return View();
     }
@@ -382,14 +391,27 @@ public class AccountController : Controller
 
                 _logger.LogInformation("Police officer {Email} signed in successfully.", normalizedEmail);
 
+                // Check if the officer's account is active
+                var officer = await _context.PoliceOfficers
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(p => p.UserId == user.Id);
+
+                if (officer != null && !officer.IsActive)
+                {
+                    await _signInManager.SignOutAsync();
+                    _logger.LogWarning("Deactivated officer {Email} attempted to sign in. Session terminated.", normalizedEmail);
+                    ModelState.AddModelError(string.Empty, "Your police account has been deactivated by an administrator. Please contact your supervisor.");
+                    return View(model);
+                }
+
                 // Allow returnUrl redirects only when Url.IsLocalUrl is true
                 if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
                 {
                     return Redirect(returnUrl);
                 }
 
-                // Temporary redirect to Home/Index until Police Dashboard is implemented
-                return RedirectToAction("Index", "Home");
+                // Redirect directly to the Police Dashboard
+                return RedirectToAction("Index", "Police");
             }
         }
 
@@ -409,16 +431,18 @@ public class AccountController : Controller
     [HttpGet]
     public IActionResult AdminLogin(string? returnUrl = null)
     {
-        ViewData["ReturnUrl"] = returnUrl;
+        if (User.Identity != null && User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+        {
+            return RedirectToAction("Index", "Admin");
+        }
+
         return View();
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> AdminLogin(LoginViewModel model, string? returnUrl = null)
+    public async Task<IActionResult> AdminLogin(LoginViewModel model)
     {
-        ViewData["ReturnUrl"] = returnUrl;
-
         if (!ModelState.IsValid)
         {
             return View(model);
@@ -437,7 +461,7 @@ public class AccountController : Controller
             var user = await _userManager.FindByEmailAsync(normalizedEmail);
             if (user != null)
             {
-                // Validate role before processing returnUrl: Admin Login allows ONLY Admin role
+                // Validate role: Admin Login allows ONLY Admin role
                 var isAdmin = await _userManager.IsInRoleAsync(user, "Admin");
                 if (!isAdmin)
                 {
@@ -450,14 +474,8 @@ public class AccountController : Controller
 
                 _logger.LogInformation("Administrator {Email} signed in successfully.", normalizedEmail);
 
-                // Allow returnUrl redirects only when Url.IsLocalUrl is true
-                if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
-                {
-                    return Redirect(returnUrl);
-                }
-
-                // Redirect to Admin Provisioning portal
-                return RedirectToAction("RegisterPolice", "Account");
+                // Always redirect to Admin Dashboard — no returnUrl handling for Admin
+                return RedirectToAction("Index", "Admin");
             }
         }
 

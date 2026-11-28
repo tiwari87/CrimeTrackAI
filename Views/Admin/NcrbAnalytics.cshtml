@@ -1,0 +1,633 @@
+@model CrimeTrackAI.Models.NcrbAnalyticsViewModel
+
+@{
+    ViewData["Title"] = "NCRB Crime Analytics";
+
+    var ncrb = Model.OfficialNcrbData ?? new CrimeTrackAI.Models.NcrbReferenceDataset();
+    var meta = ncrb.Metadata ?? new CrimeTrackAI.Models.NcrbSourceMetadata();
+    var platform = Model.PlatformAnalytics ?? new CrimeTrackAI.Models.PlatformCrimeAnalytics();
+
+    bool hasOfficialData = meta.IsOfficialDataLoaded &&
+        (ncrb.StateWiseStats.Any() || ncrb.CategoryWiseStats.Any() || ncrb.YearWiseTrends.Any());
+
+    bool hasAnyFilters = ncrb.AvailableYears.Any() || ncrb.AvailableStates.Any() || ncrb.AvailableCategories.Any();
+}
+
+<section class="py-5">
+    <div class="container py-lg-4">
+
+        <!-- Page Header -->
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+            <div>
+                <div class="stat-badge mb-2" style="border-color: rgba(6, 182, 212, 0.4); background: rgba(6, 182, 212, 0.08); color: #22d3ee;">
+                    <i class="fa-solid fa-chart-line"></i>
+                    <span>Crime Analytics Console</span>
+                </div>
+                <h1 class="hero-title fs-2 mb-1">
+                    NCRB Crime <span class="text-white">Analytics Dashboard</span>
+                </h1>
+                <p class="text-secondary small mb-0">
+                    Separated view of Official NCRB Reference Data and CrimeTrackAI LocalDB prototype telemetry.
+                </p>
+            </div>
+
+            <div class="d-flex gap-2 align-self-start">
+                <a asp-controller="Admin" asp-action="Index"
+                   class="btn px-3 py-2 fw-semibold"
+                   style="background: linear-gradient(135deg, rgba(168,85,247,0.2) 0%, rgba(126,34,206,0.3) 100%); border: 1px solid rgba(168,85,247,0.5); color: #c084fc; border-radius: 8px;">
+                    <i class="fa-solid fa-arrow-left me-2"></i>Back to Dashboard
+                </a>
+            </div>
+        </div>
+
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert d-flex align-items-center gap-3 mb-4 px-4 py-3"
+                 style="background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.35); border-radius: 12px;" role="alert">
+                <i class="fa-solid fa-triangle-exclamation fs-5" style="color: #ef4444;"></i>
+                <span class="text-white fw-medium">@TempData["ErrorMessage"]</span>
+            </div>
+        }
+
+        <!-- ================================================================== -->
+        <!-- SECTION A: OFFICIAL NCRB REFERENCE DATA                            -->
+        <!-- ================================================================== -->
+        <div class="glass-card p-4 p-md-5 mb-5" style="border-color: rgba(6, 182, 212, 0.25);">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-3 border-bottom"
+                 style="border-color: rgba(255, 255, 255, 0.08) !important;">
+                <div>
+                    <h3 class="fw-bold text-white mb-1">
+                        <i class="fa-solid fa-landmark me-2" style="color: #22d3ee;"></i>Official NCRB Reference Data
+                    </h3>
+                    <p class="text-secondary small mb-0">
+                        Published National Crime Records Bureau statistics — strictly separated from local prototype complaints.
+                    </p>
+                </div>
+
+                @if (hasOfficialData)
+                {
+                    <span class="badge bg-success-subtle text-success border border-success-subtle px-3 py-2 rounded-pill small align-self-start">
+                        <i class="fa-solid fa-circle-check me-1"></i>@meta.VerificationStatus
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-warning-subtle text-warning border border-warning-subtle px-3 py-2 rounded-pill small align-self-start">
+                        <i class="fa-solid fa-clock me-1"></i>@meta.VerificationStatus
+                    </span>
+                }
+            </div>
+
+            <!-- Source Attribution Metadata -->
+            <div class="row g-3 mb-4">
+                @if (!string.IsNullOrWhiteSpace(meta.SourceName))
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                            <span class="text-secondary small text-uppercase d-block mb-1" style="letter-spacing: 0.04em;">Data Source</span>
+                            <span class="text-white small fw-medium">@meta.SourceName</span>
+                        </div>
+                    </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(meta.PublicationTitle) || meta.PublicationYear.HasValue)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="p-3 rounded h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                            <span class="text-secondary small text-uppercase d-block mb-1" style="letter-spacing: 0.04em;">Publication</span>
+                            <span class="text-white small fw-medium">
+                                @meta.PublicationTitle
+                                @if (meta.PublicationYear.HasValue)
+                                {
+                                    <span>(@meta.PublicationYear.Value)</span>
+                                }
+                            </span>
+                        </div>
+                    </div>
+                }
+
+                @if (!string.IsNullOrWhiteSpace(meta.LicenseAttribution))
+                {
+                    <div class="col-md-12 col-lg-4">
+                        <div class="p-3 rounded h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                            <span class="text-secondary small text-uppercase d-block mb-1" style="letter-spacing: 0.04em;">License &amp; Attribution</span>
+                            <span class="text-white small fw-medium">@meta.LicenseAttribution</span>
+                            @if (!string.IsNullOrWhiteSpace(meta.SourceUrl))
+                            {
+                                <div class="mt-1">
+                                    <a href="@meta.SourceUrl" target="_blank" rel="noopener noreferrer" class="text-info small text-decoration-none">
+                                        <i class="fa-solid fa-arrow-up-right-from-square me-1"></i>@meta.SourceUrl
+                                    </a>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <!-- Official NCRB Filters (only rendered when available values exist) -->
+            @if (hasAnyFilters)
+            {
+                <div class="p-3 rounded mb-4" style="background: rgba(6, 182, 212, 0.04); border: 1px solid rgba(6, 182, 212, 0.2);">
+                    <form method="get" asp-controller="Admin" asp-action="NcrbAnalytics" class="row g-3 align-items-end">
+                        @if (ncrb.AvailableYears.Any())
+                        {
+                            <div class="col-md-3">
+                                <label for="selectedYear" class="form-label text-secondary small text-uppercase fw-semibold">Year</label>
+                                <select id="selectedYear" name="selectedYear" class="form-select form-select-sm"
+                                        style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #fff; border-radius: 8px;">
+                                    <option value="" style="background: #1a1a2e;">All Years</option>
+                                    @foreach (var y in ncrb.AvailableYears)
+                                    {
+                                        <option value="@y" selected="@(Model.SelectedYear == y)" style="background: #1a1a2e;">@y</option>
+                                    }
+                                </select>
+                            </div>
+                        }
+
+                        @if (ncrb.AvailableStates.Any())
+                        {
+                            <div class="col-md-3">
+                                <label for="selectedState" class="form-label text-secondary small text-uppercase fw-semibold">State / UT</label>
+                                <select id="selectedState" name="selectedState" class="form-select form-select-sm"
+                                        style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #fff; border-radius: 8px;">
+                                    <option value="" style="background: #1a1a2e;">All States / UTs</option>
+                                    @foreach (var st in ncrb.AvailableStates)
+                                    {
+                                        <option value="@st" selected="@(string.Equals(Model.SelectedState, st, StringComparison.OrdinalIgnoreCase))" style="background: #1a1a2e;">@st</option>
+                                    }
+                                </select>
+                            </div>
+                        }
+
+                        @if (ncrb.AvailableCategories.Any())
+                        {
+                            <div class="col-md-3">
+                                <label for="selectedCategory" class="form-label text-secondary small text-uppercase fw-semibold">Category</label>
+                                <select id="selectedCategory" name="selectedCategory" class="form-select form-select-sm"
+                                        style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); color: #fff; border-radius: 8px;">
+                                    <option value="" style="background: #1a1a2e;">All Categories</option>
+                                    @foreach (var cat in ncrb.AvailableCategories)
+                                    {
+                                        <option value="@cat" selected="@(string.Equals(Model.SelectedCategory, cat, StringComparison.OrdinalIgnoreCase))" style="background: #1a1a2e;">@cat</option>
+                                    }
+                                </select>
+                            </div>
+                        }
+
+                        <div class="col-md-3 d-flex gap-2">
+                            <button type="submit" class="btn btn-sm px-3 py-2 fw-semibold"
+                                    style="background: rgba(6, 182, 212, 0.2); border: 1px solid rgba(6, 182, 212, 0.45); color: #22d3ee; border-radius: 8px;">
+                                <i class="fa-solid fa-filter me-1"></i>Apply
+                            </button>
+                            <a asp-action="NcrbAnalytics" class="btn btn-sm px-3 py-2 fw-semibold"
+                               style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.65); border-radius: 8px;">
+                                <i class="fa-solid fa-xmark me-1"></i>Reset
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            }
+
+            <!-- Official NCRB Empty State or Charts -->
+            @if (!hasOfficialData)
+            {
+                <div class="text-center p-5 rounded" style="background: rgba(255,255,255,0.02); border: 1px dashed rgba(245, 158, 11, 0.35);">
+                    <i class="fa-solid fa-database text-warning fs-1 mb-3"></i>
+                    <h5 class="text-white fw-semibold mb-2">Official NCRB data has not been imported yet.</h5>
+                    <p class="text-secondary small mb-0 mx-auto" style="max-width: 600px;">
+                        To display state-wise, category-wise, and multi-year NCRB charts, import verified published statistics into
+                        <code class="text-info">App_Data/NcrbData/ncrb_reference_data.json</code> with <code class="text-info">isOfficialDataLoaded: true</code>.
+                        LocalDB prototype complaints are intentionally kept separate below.
+                    </p>
+                </div>
+            }
+            else
+            {
+                <div class="row g-4">
+                    @if (ncrb.StateWiseStats.Any())
+                    {
+                        <div class="col-lg-12">
+                            <div class="p-4 rounded" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                                <h6 class="text-white fw-semibold mb-3">
+                                    <i class="fa-solid fa-map-location-dot me-2 text-info"></i>State / UT-Wise Crime Statistics (NCRB)
+                                </h6>
+                                <div style="position: relative; height: 340px;">
+                                    <canvas id="ncrbStateChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (ncrb.CategoryWiseStats.Any())
+                    {
+                        <div class="col-lg-6">
+                            <div class="p-4 rounded h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                                <h6 class="text-white fw-semibold mb-3">
+                                    <i class="fa-solid fa-chart-pie me-2 text-warning"></i>Crime Category Distribution (NCRB)
+                                </h6>
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="ncrbCategoryChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                    @if (ncrb.YearWiseTrends.Any())
+                    {
+                        <div class="col-lg-6">
+                            <div class="p-4 rounded h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                                <h6 class="text-white fw-semibold mb-3">
+                                    <i class="fa-solid fa-chart-area me-2 text-success"></i>Year-Wise Crime Trends (NCRB)
+                                </h6>
+                                <div style="position: relative; height: 300px;">
+                                    <canvas id="ncrbYearTrendChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <!-- ================================================================== -->
+        <!-- SECTION B: CRIMETRACKAI PLATFORM ANALYTICS (LOCALDB PROTOTYPE)     -->
+        <!-- ================================================================== -->
+        <div class="glass-card p-4 p-md-5 mb-4" style="border-color: rgba(168, 85, 247, 0.25);">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4 pb-3 border-bottom"
+                 style="border-color: rgba(255, 255, 255, 0.08) !important;">
+                <div>
+                    <h3 class="fw-bold text-white mb-1">
+                        <i class="fa-solid fa-server me-2" style="color: #c084fc;"></i>CrimeTrackAI Platform Analytics
+                    </h3>
+                    <p class="text-secondary small mb-0">
+                        Live operational metrics computed from the application's SQL Server LocalDB.
+                    </p>
+                </div>
+
+                <span class="badge px-3 py-2 rounded-pill small align-self-start"
+                      style="background: rgba(168, 85, 247, 0.15); border: 1px solid rgba(168, 85, 247, 0.4); color: #d8b4fe;">
+                    <i class="fa-solid fa-flask me-1"></i>LocalDB Prototype Data
+                </span>
+            </div>
+
+            <!-- Required Disclaimer Banner -->
+            <div class="alert d-flex align-items-center gap-3 mb-4 px-4 py-3"
+                 style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.35); border-radius: 10px;" role="alert">
+                <i class="fa-solid fa-triangle-exclamation fs-5" style="color: #fbbf24;"></i>
+                <span class="text-warning small fw-medium">@platform.Disclaimer</span>
+            </div>
+
+            <!-- Platform KPI Cards -->
+            <div class="row g-3 mb-4">
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="p-3 rounded text-center h-100" style="background: rgba(245,158,11,0.06); border: 1px solid rgba(245,158,11,0.25);">
+                        <span class="text-secondary d-block" style="font-size: 0.7rem; text-transform: uppercase;">Crime Reports</span>
+                        <span class="text-white fw-bold fs-4">@platform.TotalCrimeReports</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="p-3 rounded text-center h-100" style="background: rgba(239,68,68,0.06); border: 1px solid rgba(239,68,68,0.25);">
+                        <span class="text-secondary d-block" style="font-size: 0.7rem; text-transform: uppercase;">Unassigned</span>
+                        <span class="text-white fw-bold fs-4">@platform.UnassignedComplaints</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="p-3 rounded text-center h-100" style="background: rgba(168,85,247,0.06); border: 1px solid rgba(168,85,247,0.25);">
+                        <span class="text-secondary d-block" style="font-size: 0.7rem; text-transform: uppercase;">Cyber Fraud</span>
+                        <span class="text-white fw-bold fs-4">@platform.TotalCyberFraudReports</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="p-3 rounded text-center h-100" style="background: rgba(59,130,246,0.06); border: 1px solid rgba(59,130,246,0.25);">
+                        <span class="text-secondary d-block" style="font-size: 0.7rem; text-transform: uppercase;">Total Citizens</span>
+                        <span class="text-white fw-bold fs-4">@platform.TotalCitizens</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="p-3 rounded text-center h-100" style="background: rgba(6,182,212,0.06); border: 1px solid rgba(6,182,212,0.25);">
+                        <span class="text-secondary d-block" style="font-size: 0.7rem; text-transform: uppercase;">Police Officers</span>
+                        <span class="text-white fw-bold fs-4">@platform.TotalPoliceOfficers</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-4 col-xl-2">
+                    <div class="p-3 rounded text-center h-100" style="background: rgba(34,197,94,0.06); border: 1px solid rgba(34,197,94,0.25);">
+                        <span class="text-secondary d-block" style="font-size: 0.7rem; text-transform: uppercase;">Active Officers</span>
+                        <span class="text-white fw-bold fs-4">@platform.ActivePoliceOfficers</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Platform Charts Grid -->
+            <div class="row g-4">
+                <!-- 1. Crime Category Distribution -->
+                <div class="col-lg-6">
+                    <div class="p-4 rounded h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                        <h6 class="text-white fw-semibold mb-3">
+                            <i class="fa-solid fa-chart-pie me-2" style="color: #c084fc;"></i>Crime Category Distribution (LocalDB)
+                        </h6>
+                        @if (platform.CategoryBreakdown.Any())
+                        {
+                            <div style="position: relative; height: 280px;">
+                                <canvas id="platformCategoryChart"></canvas>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-secondary small mb-0 text-center py-5">No crime reports recorded in LocalDB yet.</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- 2. Complaint Status Breakdown -->
+                <div class="col-lg-6">
+                    <div class="p-4 rounded h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                        <h6 class="text-white fw-semibold mb-3">
+                            <i class="fa-solid fa-bars-progress me-2" style="color: #22d3ee;"></i>Complaint Status Breakdown (LocalDB)
+                        </h6>
+                        @if (platform.StatusBreakdown.Any())
+                        {
+                            <div style="position: relative; height: 280px;">
+                                <canvas id="platformStatusChart"></canvas>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-secondary small mb-0 text-center py-5">No complaint status records available.</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- 3. Monthly Complaint Trends -->
+                <div class="col-lg-6">
+                    <div class="p-4 rounded h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                        <h6 class="text-white fw-semibold mb-3">
+                            <i class="fa-solid fa-chart-line me-2 text-success"></i>Monthly Complaint Trends (LocalDB)
+                        </h6>
+                        @if (platform.MonthlyTrend.Any())
+                        {
+                            <div style="position: relative; height: 280px;">
+                                <canvas id="platformMonthlyChart"></canvas>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-secondary small mb-0 text-center py-5">No monthly trend records available.</p>
+                        }
+                    </div>
+                </div>
+
+                <!-- 4. Cyber Fraud Type Breakdown -->
+                <div class="col-lg-6">
+                    <div class="p-4 rounded h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06);">
+                        <h6 class="text-white fw-semibold mb-3">
+                            <i class="fa-solid fa-laptop-code me-2 text-danger"></i>Cyber Fraud Type Breakdown (LocalDB)
+                        </h6>
+                        @if (platform.CyberFraudTypeBreakdown.Any())
+                        {
+                            <div style="position: relative; height: 280px;">
+                                <canvas id="platformCyberChart"></canvas>
+                            </div>
+                        }
+                        else
+                        {
+                            <p class="text-secondary small mb-0 text-center py-5">No cyber fraud reports recorded in LocalDB yet.</p>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Academic Disclaimer Footnote -->
+        <div class="glass-card border-warning text-center" style="background: rgba(255, 193, 7, 0.02);">
+            <p class="text-warning small mb-0" style="font-size: 0.8rem;">
+                <i class="fa-solid fa-triangle-exclamation me-1"></i>
+                <strong>Administrator Console Notice:</strong> CrimeTrack AI is an academic project prototype developed for educational purposes. LocalDB records represent simulated data and are never presented as official NCRB statistics.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+@section Scripts {
+    <script src="~/lib/chartjs/chart.umd.min.js" asp-append-version="true"></script>
+    <script>
+        (function () {
+            if (typeof Chart === 'undefined') return;
+
+            Chart.defaults.color = '#cbd5e1';
+            Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.08)';
+
+            const palette = [
+                'rgba(6, 182, 212, 0.8)',
+                'rgba(168, 85, 247, 0.8)',
+                'rgba(245, 158, 11, 0.8)',
+                'rgba(34, 197, 94, 0.8)',
+                'rgba(239, 68, 68, 0.8)',
+                'rgba(59, 130, 246, 0.8)',
+                'rgba(236, 72, 153, 0.8)',
+                'rgba(20, 184, 166, 0.8)',
+                'rgba(148, 163, 184, 0.8)'
+            ];
+
+            // ── Official NCRB Charts (only when official data is loaded) ────────
+            const hasOfficialData = @Json.Serialize(hasOfficialData);
+            if (hasOfficialData) {
+                const ncrbStateStats = @Json.Serialize(ncrb.StateWiseStats);
+                const ncrbStateCanvas = document.getElementById('ncrbStateChart');
+                if (ncrbStateCanvas && Array.isArray(ncrbStateStats) && ncrbStateStats.length > 0) {
+                    new Chart(ncrbStateCanvas, {
+                        type: 'bar',
+                        data: {
+                            labels: ncrbStateStats.map(s => s.stateName),
+                            datasets: [{
+                                label: 'Total Cases (NCRB)',
+                                data: ncrbStateStats.map(s => s.totalCases),
+                                backgroundColor: 'rgba(6, 182, 212, 0.7)',
+                                borderColor: 'rgba(6, 182, 212, 1)',
+                                borderWidth: 1,
+                                borderRadius: 4
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { display: true } },
+                            scales: { y: { beginAtZero: true } }
+                        }
+                    });
+                }
+
+                const ncrbCatStats = @Json.Serialize(ncrb.CategoryWiseStats);
+                const ncrbCatCanvas = document.getElementById('ncrbCategoryChart');
+                if (ncrbCatCanvas && Array.isArray(ncrbCatStats) && ncrbCatStats.length > 0) {
+                    new Chart(ncrbCatCanvas, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ncrbCatStats.map(c => c.categoryName),
+                            datasets: [{
+                                label: 'Cases (NCRB)',
+                                data: ncrbCatStats.map(c => c.totalCases),
+                                backgroundColor: ncrbCatStats.map((_, i) => palette[i % palette.length]),
+                                borderWidth: 1
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'bottom' } }
+                        }
+                    });
+                }
+
+                const ncrbYearTrends = @Json.Serialize(ncrb.YearWiseTrends);
+                const ncrbYearCanvas = document.getElementById('ncrbYearTrendChart');
+                if (ncrbYearCanvas && Array.isArray(ncrbYearTrends) && ncrbYearTrends.length > 0) {
+                    new Chart(ncrbYearCanvas, {
+                        type: 'line',
+                        data: {
+                            labels: ncrbYearTrends.map(y => y.year),
+                            datasets: [
+                                {
+                                    label: 'Total Reported Cases',
+                                    data: ncrbYearTrends.map(y => y.totalReportedCases),
+                                    borderColor: 'rgba(34, 197, 94, 1)',
+                                    backgroundColor: 'rgba(34, 197, 94, 0.15)',
+                                    tension: 0.3,
+                                    fill: true
+                                },
+                                {
+                                    label: 'Cyber Crime Cases',
+                                    data: ncrbYearTrends.map(y => y.totalCyberCrimeCases),
+                                    borderColor: 'rgba(245, 158, 11, 1)',
+                                    backgroundColor: 'rgba(245, 158, 11, 0.15)',
+                                    tension: 0.3,
+                                    fill: false
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            plugins: { legend: { position: 'bottom' } },
+                            scales: { y: { beginAtZero: true } }
+                        }
+                    });
+                }
+            }
+
+            // ── CrimeTrackAI Platform Analytics Charts (LocalDB) ────────────────
+            const platformCategories = @Json.Serialize(platform.CategoryBreakdown);
+            const platformCatCanvas = document.getElementById('platformCategoryChart');
+            if (platformCatCanvas && Array.isArray(platformCategories) && platformCategories.length > 0) {
+                new Chart(platformCatCanvas, {
+                    type: 'doughnut',
+                    data: {
+                        labels: platformCategories.map(c => c.category),
+                        datasets: [{
+                            label: 'Reports',
+                            data: platformCategories.map(c => c.count),
+                            backgroundColor: platformCategories.map((_, i) => palette[i % palette.length]),
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } }
+                    }
+                });
+            }
+
+            const platformStatuses = @Json.Serialize(platform.StatusBreakdown);
+            const platformStatusCanvas = document.getElementById('platformStatusChart');
+            if (platformStatusCanvas && Array.isArray(platformStatuses) && platformStatuses.length > 0) {
+                new Chart(platformStatusCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: platformStatuses.map(s => s.status),
+                        datasets: [{
+                            label: 'Complaints by Status',
+                            data: platformStatuses.map(s => s.count),
+                            backgroundColor: 'rgba(6, 182, 212, 0.7)',
+                            borderColor: 'rgba(6, 182, 212, 1)',
+                            borderWidth: 1,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const platformMonthly = @Json.Serialize(platform.MonthlyTrend);
+            const platformMonthlyCanvas = document.getElementById('platformMonthlyChart');
+            if (platformMonthlyCanvas && Array.isArray(platformMonthly) && platformMonthly.length > 0) {
+                new Chart(platformMonthlyCanvas, {
+                    type: 'line',
+                    data: {
+                        labels: platformMonthly.map(m => m.monthLabel),
+                        datasets: [{
+                            label: 'Monthly Crime Reports',
+                            data: platformMonthly.map(m => m.count),
+                            borderColor: 'rgba(34, 197, 94, 1)',
+                            backgroundColor: 'rgba(34, 197, 94, 0.2)',
+                            tension: 0.3,
+                            fill: true
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { position: 'bottom' } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const platformCyber = @Json.Serialize(platform.CyberFraudTypeBreakdown);
+            const platformCyberCanvas = document.getElementById('platformCyberChart');
+            if (platformCyberCanvas && Array.isArray(platformCyber) && platformCyber.length > 0) {
+                new Chart(platformCyberCanvas, {
+                    type: 'bar',
+                    data: {
+                        labels: platformCyber.map(c => c.category),
+                        datasets: [{
+                            label: 'Cyber Fraud Reports',
+                            data: platformCyber.map(c => c.count),
+                            backgroundColor: 'rgba(239, 68, 68, 0.7)',
+                            borderColor: 'rgba(239, 68, 68, 1)',
+                            borderWidth: 1,
+                            borderRadius: 6
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: { precision: 0 }
+                            }
+                        }
+                    }
+                });
+            }
+        })();
+    </script>
+}

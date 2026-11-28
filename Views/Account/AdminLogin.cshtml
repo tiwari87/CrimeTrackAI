@@ -27,7 +27,7 @@
                 <div class="glass-card p-4 p-md-5" style="border-color: rgba(99, 102, 241, 0.35);">
                     <form asp-controller="Account" asp-action="AdminLogin" method="post" novalidate>
                         @Html.AntiForgeryToken()
-                        <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                        @* returnUrl is intentionally omitted — Admin login always redirects to Admin/Index *@
 
                         <!-- Validation Summary -->
                         <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small mb-4" role="alert"></div>
